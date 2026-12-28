@@ -1,4 +1,4 @@
-<x-layouts.public title="Contact et devis" description="Demandez un devis pour vos fenêtres, portes, portails, façades vitrées ou structures métalliques à Yaoundé et partout au Cameroun." :schema="[\App\Support\Seo::business($company)]">
+<x-layouts.public title="Contact et devis" description="Demandez un devis pour vos fenêtres, portes, portails, façades vitrées ou structures métalliques :lieu." :schema="[\App\Support\Seo::business($company)]">
     <x-public.page-header title="Contact et devis">Décrivez votre projet : plus les dimensions et les photos sont précises, plus notre réponse le sera.</x-public.page-header>
 
     <div class="shell grid gap-12 py-12 md:py-20 lg:grid-cols-[1.7fr_1fr] lg:gap-20">

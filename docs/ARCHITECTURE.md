@@ -104,7 +104,7 @@ Formats JPG, PNG, WebP et PDF, 5 Mo maximum, un fichier par demande. Elles sont 
 - Limitation des tentatives par email et adresse IP à la connexion.
 - Formulaire de devis : limitation par adresse IP, champ piège, délai minimal de saisie.
 - Session régénérée à la connexion, cookies `HttpOnly`, `SameSite=Lax`, et `Secure` en production.
-- En-têtes contre l'interprétation des types MIME et l'affichage dans une iframe. Une politique CSP sera évaluée à l'étape H.
+- En-têtes contre l'interprétation des types MIME et l'affichage dans une iframe. Une politique CSP interdit les scripts en ligne et externes. `unsafe-eval` reste nécessaire à Alpine. Elle est désactivée pendant `npm run dev`. `public/.htaccess` refuse tout script dans `storage/`.
 - Administrateur créé par `php artisan ali:create-admin`, avec saisie masquée et mot de passe robuste.
 - Secrets dans `.env`, exclu de Git.
 
@@ -117,7 +117,7 @@ Formats JPG, PNG, WebP et PDF, 5 Mo maximum, un fichier par demande. Elles sont 
 
 ## Référencement
 
-Titre et description par page, URL canonique, Open Graph, sitemap généré depuis la base et données structurées Schema.org. Les données structurées n'incluent que les champs renseignés. L'administration et les réalisations de démonstration sont exclues de l'indexation.
+Titre et description par page (le repère `:lieu` y est remplacé par la ville des paramètres), URL canonique, Open Graph, sitemap généré depuis la base et données structurées Schema.org. Les données structurées n'incluent que les champs renseignés. L'administration et les réalisations de démonstration sont exclues de l'indexation.
 
 ## Direction artistique
 

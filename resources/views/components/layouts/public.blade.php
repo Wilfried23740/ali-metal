@@ -3,8 +3,10 @@
 
 @php
     $name = $company['name'] ?: config('app.name');
-    $pageTitle = $title ? "$title | $name" : "$name | Menuiserie aluminium, métal et verre à Yaoundé";
-    $description ??= $company['description'];
+    $city = $company['city'];
+    $pageTitle = $title ? "$title | $name" : "$name | Menuiserie aluminium, métal et verre ".($city ? "à $city" : 'au Cameroun');
+    // « :lieu » suit la ville enregistrée dans les paramètres.
+    $description = str_replace(':lieu', ($city ? "à $city et " : '').'partout au Cameroun', $description ?? $company['description'] ?? '');
     $canonical ??= url()->current();
     $logo = \App\Support\Picture::from($company['logo'])?->url();
     $socials = array_filter(['Facebook' => $company['facebook'], 'Instagram' => $company['instagram'], 'TikTok' => $company['tiktok'], 'LinkedIn' => $company['linkedin']]);

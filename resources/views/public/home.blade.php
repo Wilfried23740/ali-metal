@@ -32,7 +32,7 @@
         <x-public.heading title="De l'atelier à la pose, sur tout le territoire"/>
         <div class="space-y-4 text-lg leading-relaxed text-steel-dark">
             <p>{{ $company['name'] }} fabrique, transforme et installe des ouvrages en aluminium, en métal et en verre, pour les maisons, les commerces, les bureaux et les bâtiments collectifs.</p>
-            <p>Basée à {{ $company['city'] ?: 'Yaoundé' }}, l'entreprise intervient aussi sur des chantiers dans les autres villes du Cameroun.</p>
+            <p>@if ($company['city'])Basée à {{ $company['city'] }}, l'entreprise intervient aussi sur des chantiers dans les autres villes du Cameroun.@else L'entreprise intervient sur des chantiers dans tout le Cameroun.@endif</p>
             <p><a href="{{ route('about') }}" class="inline-flex min-h-11 items-center font-bold text-copper-dark underline">Découvrir l'entreprise</a></p>
         </div>
     </section>

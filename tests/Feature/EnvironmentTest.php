@@ -32,6 +32,16 @@ class EnvironmentTest extends TestCase
         $this->assertSame(['InnoDB'], $engines);
     }
 
+    public function test_pages_forbid_inline_and_external_scripts(): void
+    {
+        foreach (['/', '/admin/connexion', '/inexistant'] as $url) {
+            $response = $this->get($url);
+            $this->assertStringContainsString("script-src 'self' 'unsafe-eval';", $response->headers->get('Content-Security-Policy'));
+            // Seules les données structurées, non exécutées, sont en ligne.
+            $this->assertDoesNotMatchRegularExpression('#<script(?![^>]*(src=|ld\+json))|\son(click|load|error)=#i', $response->getContent());
+        }
+    }
+
     public function test_validation_messages_are_in_french(): void
     {
         $message = Validator::make([], ['email' => 'required'])->errors()->first('email');

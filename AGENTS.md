@@ -34,6 +34,7 @@ Composer est fixé à la plateforme PHP 8.3 : ne pas utiliser de syntaxe propre 
 - Images : MIME réel vérifié, réencodage WebP, nom aléatoire, SVG refusé.
 - Pièces jointes des devis : disque privé, téléchargement réservé à l'administration.
 - Jamais de `{!! !!}` sur une donnée saisie.
+- Pas de script ni d'attribut `onclick` en ligne : la politique CSP les bloque.
 
 ## Direction artistique
 
@@ -41,7 +42,7 @@ Haut de gamme, sobre, mobile d'abord. Noir `#101113`, anthracite `#17191C`, gris
 
 ## État actuel
 
-Étapes B à F terminées : socle, design, base de données, site public, catalogue de matériaux avec « Ma liste », administration. Reste G (intégration), H (contrôles complets) et I (documentation et déploiement).
+Étapes B à H terminées : socle, design, base de données, site public, catalogue de matériaux avec « Ma liste », administration. Reste I (documentation et déploiement). Contrôles détaillés dans `docs/QUALITY_REPORT.md`.
 
 Les articles et les prix du catalogue sont des exemples (`is_demo`), voir `database/demo/CREDITS.md`. Aucun paiement ni commande en ligne.
 

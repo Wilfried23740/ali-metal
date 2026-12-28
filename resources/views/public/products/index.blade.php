@@ -2,7 +2,7 @@
     $canonical = route('products.index', array_filter(['famille' => $current?->slug, 'page' => $products->currentPage() > 1 ? $products->currentPage() : null]));
 @endphp
 
-<x-layouts.public :title="$current ? 'Matériaux : '.$current->name : 'Matériaux et prix'" :description="$current?->description ?: 'Profilés aluminium, vitrages, miroirs, accessoires et joints vendus en boutique à Yaoundé. Consultez les prix et préparez votre liste.'" :$canonical
+<x-layouts.public :title="$current ? 'Matériaux : '.$current->name : 'Matériaux et prix'" :description="$current?->description ?: 'Profilés aluminium, vitrages, miroirs, accessoires et joints vendus en boutique. Consultez les prix et préparez votre liste.'" :$canonical
     :noindex="$search !== '' || $products->isEmpty() || $products->every('is_demo')">
     <x-public.page-header title="Matériaux">Consultez les articles de la boutique, préparez votre liste et envoyez-la nous. Le paiement se fait en boutique.</x-public.page-header>
 

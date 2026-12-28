@@ -1,6 +1,6 @@
 @php($name = $company['name'])
 
-<x-layouts.public title="À propos" :description="$name.' : menuiserie aluminium et métallique, vitrerie, ferronnerie et soudure. Entreprise basée à Yaoundé, chantiers dans tout le Cameroun.'">
+<x-layouts.public title="À propos" :description="$name.' : menuiserie aluminium et métallique, vitrerie, ferronnerie et soudure. Chantiers :lieu.'">
     <x-public.page-header title="À propos">{{ $company['description'] }}</x-public.page-header>
 
     <section class="shell grid gap-6 py-16 md:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">

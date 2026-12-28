@@ -1,4 +1,4 @@
-<x-layouts.public title="Nos prestations" description="Menuiserie aluminium et métallique, vitrerie, façades vitrées, ferronnerie et soudure : découvrez nos prestations sur mesure à Yaoundé et au Cameroun.">
+<x-layouts.public title="Nos prestations" description="Menuiserie aluminium et métallique, vitrerie, façades vitrées, ferronnerie et soudure : découvrez nos prestations sur mesure :lieu.">
     <x-public.page-header title="Nos prestations">Choisissez votre type d'ouvrage, ou décrivez-nous directement votre projet.</x-public.page-header>
 
     <div class="shell divide-y divide-line">

@@ -18,7 +18,7 @@
 </head>
 <body class="min-h-dvh bg-paper font-sans text-coal antialiased lg:grid lg:grid-cols-[15rem_1fr]">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-4 focus:font-bold">Aller au contenu</a>
-    <div x-data="{ open: false }" class="border-b border-line bg-white lg:border-b-0 lg:border-r">
+    <header x-data="{ open: false }" class="border-b border-line bg-white lg:border-b-0 lg:border-r">
         <div class="flex min-h-16 items-center justify-between px-5">
             <x-ui.logo class="text-lg"/>
             <button type="button" @click="open = ! open" :aria-expanded="open" aria-expanded="false" aria-controls="menu-admin" class="min-h-11 px-2 font-bold lg:hidden" x-text="open ? 'Fermer' : 'Menu'">Menu</button>
@@ -32,7 +32,7 @@
             <a href="{{ url('/') }}" class="mt-4 flex min-h-11 items-center px-3 text-steel-dark underline">Voir le site</a>
             <form method="post" action="{{ route('logout') }}">@csrf <button type="submit" class="flex min-h-11 items-center px-3 text-steel-dark underline">Se déconnecter</button></form>
         </nav>
-    </div>
+    </header>
     <main id="contenu" tabindex="-1" class="min-w-0 p-5 outline-none md:p-8">
         @if ($back)<p><a href="{{ $back[0] }}" class="inline-flex min-h-11 items-center text-steel-dark underline">Retour : {{ $back[1] }}</a></p>@endif
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">

@@ -14,7 +14,7 @@
     <div class="shell pb-24 lg:py-20">
         <div class="max-w-xl" data-hero-text>
             <h1 class="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">{{ $title }}</h1>
-            <p class="mt-5 max-w-lg text-lg font-medium leading-relaxed">{{ $slot }}</p>
+            @if ($slot->hasActualContent())<p class="mt-5 max-w-lg text-lg font-medium leading-relaxed">{{ $slot }}</p>@endif
             @isset($actions)
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">{{ $actions }}</div>
             @endisset

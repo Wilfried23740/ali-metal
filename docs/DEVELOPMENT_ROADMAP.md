@@ -12,8 +12,8 @@ La création de la base (E) passe avant le site public (D), car les pages publiq
 | 4 | E. Base de données | Terminée |
 | 5 | D. Site public | Terminée |
 | 6 | F. Administration et catalogue de matériaux | Terminée |
-| 7 | G. Intégration | À faire |
-| 8 | H. Tests et corrections | À faire |
+| 7 | G. Intégration | Terminée |
+| 8 | H. Tests et corrections | Terminée, voir `QUALITY_REPORT.md` |
 | 9 | I. Documentation et déploiement | À faire |
 
 ## B. Initialisation
