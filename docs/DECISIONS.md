@@ -87,3 +87,27 @@ Elles sont dans `database/demo/images` et leur origine est notée dans `database
 ## D-21. Ouverture en image plein écran
 
 À la demande du responsable du projet, la photo occupe toute la largeur et le texte est posé dessus. Un voile anthracite suit la position du texte. Contraste mesuré de 360 à 1440 pixels sur l'image actuelle : 7:1 au minimum. Une photo de remplacement devrait mesurer au moins 1920 pixels de large, avec l'ouvrage au centre ou à droite.
+
+## D-22. Protection du formulaire de devis sans service externe
+
+Champ piège, délai minimal de trois secondes et limite par adresse IP : 5 envois par minute, 20 par heure. Aucun captcha, pour ne pas gêner les visiteurs ni transmettre leurs données à un tiers. Un robot pris au piège reçoit la même confirmation qu'un visiteur, sans enregistrement. Après un refus, le texte saisi est conservé ; le fichier joint doit être sélectionné à nouveau.
+
+## D-23. Indexation
+
+Hors production, `robots.txt` interdit toute exploration. Les réalisations de démonstration sont exclues du sitemap, de l'indexation et des données structurées, et une image de démonstration n'est jamais proposée au partage sur les réseaux sociaux.
+
+## D-24. Bouton WhatsApp
+
+Il apparaît seulement lorsqu'un numéro valide est enregistré. Sur la page Contact, il est masqué sur mobile et tablette, car il recouvrirait les champs du formulaire ; le numéro y figure déjà dans les coordonnées.
+
+## D-25. Catalogue de matériaux sans vente en ligne
+
+Remplace le report prévu en D-19. Le client vend du matériel aluminium et du verre en boutique : le site présente les articles et leurs prix, et le visiteur envoie une liste. Pas de paiement, de compte client ni de stock chiffré. Le calculateur de vitrage a été écarté par le responsable du projet.
+
+## D-26. Prix d'exemple
+
+Le responsable du projet a demandé des articles et des prix de démonstration en attendant ceux du client. Très peu de prix camerounais sont publiés en ligne : trois prix viennent de sources, les autres sont des ordres de grandeur sans source. Tous portent `is_demo`, un bandeau et un badge publics, et sont exclus de l'indexation.
+
+## D-27. Accès à l'administration
+
+Cinq échecs de connexion bloquent un email pendant cinq minutes depuis une même adresse IP. Mot de passe de 12 caractères minimum, avec majuscule, minuscule et chiffre. « Mot de passe oublié » apparaît seulement si une messagerie est configurée ; sinon, `php artisan ali:create-admin` change le mot de passe.

@@ -31,6 +31,8 @@ class DemoSeeder extends Seeder
         if (Project::query()->doesntExist()) {
             $this->createProjects();
         }
+
+        $this->call(DemoProductSeeder::class);
     }
 
     private function illustrateServices(): void

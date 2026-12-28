@@ -40,7 +40,13 @@ class QuoteRequest extends Model
 
     protected function casts(): array
     {
-        return ['status' => QuoteStatus::class];
+        return ['status' => QuoteStatus::class, 'items' => 'array'];
+    }
+
+    /** Objet de la demande, pour les listes de l'administration. */
+    public function subject(): string
+    {
+        return $this->items ? 'Liste de matériaux' : ($this->service_name ?? 'Prestation non précisée');
     }
 
     public function service(): BelongsTo

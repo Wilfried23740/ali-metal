@@ -1,47 +1,57 @@
 # Fonctionnalités
 
-Une case est cochée seulement lorsque la fonctionnalité est développée **et** testée. Aucune ne l'est à ce jour.
+Une case est cochée seulement lorsque la fonctionnalité est développée **et** testée. L'envoi réel d'emails reste à vérifier avec la messagerie de l'hébergement.
 
 ## Site public
 
-- [ ] Accueil : hero, présentation, prestations, réalisations, arguments, processus, appel à l'action
-- [ ] À propos, avec textes administrables
-- [ ] Liste et détail des prestations
-- [ ] Portfolio filtrable par catégorie
-- [ ] Détail d'une réalisation : galerie, visionneuse, réalisations similaires
-- [ ] Contact et formulaire de devis avec pièce jointe
-- [ ] Mentions légales
-- [ ] Bouton WhatsApp flottant, masqué tant qu'aucun numéro n'est configuré
-- [ ] Menu mobile
-- [ ] Pages d'erreur 404, 419, 429, 500 et 503
+- [x] Accueil : hero, présentation, prestations, réalisations, arguments, processus, appel à l'action
+- [x] À propos
+- [x] Slogan, description, photo d'accueil et présentation modifiables dans l'administration
+- [x] Liste et détail des prestations
+- [x] Portfolio filtrable par catégorie
+- [x] Détail d'une réalisation : galerie, visionneuse, réalisations similaires
+- [x] Contact et formulaire de devis avec pièce jointe
+- [x] Mentions légales
+- [x] Bouton WhatsApp flottant, masqué tant qu'aucun numéro n'est configuré
+- [x] Menu mobile
+- [x] Pages d'erreur 404, 419, 429, 500 et 503
+
+## Matériaux
+
+- [x] Catalogue par famille, recherche, prix, unité, disponibilité
+- [x] Fiche article, reliée aux prestations
+- [x] « Ma liste » : quantités, total indicatif, envoi par formulaire ou WhatsApp
+- [x] Articles et prix d'exemple signalés, exclus des moteurs de recherche
+- [x] Administration des familles et des articles, modification rapide des prix
 
 ## Administration
 
-- [ ] Connexion, déconnexion, limitation des tentatives
-- [ ] Mot de passe oublié, proposé si la messagerie est configurée
-- [ ] Commande de création d'un administrateur
-- [ ] Tableau de bord avec indicateurs réels
-- [ ] Prestations : création, modification, suppression, image, ordre, publication
-- [ ] Réalisations : création, modification, suppression, brouillon, mise en avant
-- [ ] Photos d'une réalisation : envoi multiple, ordre, couverture, suppression
-- [ ] Devis : liste, filtre par statut, détail, pièce jointe, changement de statut
-- [ ] Paramètres de l'entreprise
+- [x] Connexion, déconnexion, limitation des tentatives
+- [x] Mot de passe oublié, proposé si la messagerie est configurée
+- [x] Commande de création d'un administrateur
+- [x] Tableau de bord avec indicateurs réels
+- [x] Prestations : création, modification, suppression, image, ordre, publication
+- [x] Réalisations : création, modification, suppression, brouillon, mise en avant
+- [x] Photos d'une réalisation : envoi multiple, ordre, couverture, suppression
+- [x] Devis : liste, filtre par statut, détail, pièce jointe, changement de statut
+- [x] Paramètres de l'entreprise
 
 ## Images de démonstration
 
-- [ ] Indicateur sur les images et les réalisations
-- [ ] Badge « Image de démonstration » dans l'administration
-- [ ] Mention « Illustration » sur le site public
-- [ ] Indicateur retiré lorsqu'une photo réelle remplace l'image
+- [x] Indicateur sur les images et les réalisations
+- [x] Badge « Image de démonstration » dans l'administration
+- [x] Mention « Illustration » sur le site public
+- [x] Indicateur retiré lorsqu'une photo réelle remplace l'image
 - [x] Commande de suppression des contenus de démonstration
 
 ## Référencement
 
-- [ ] Titres et descriptions personnalisables
-- [ ] URL propres et canoniques, Open Graph
-- [ ] Sitemap XML et robots.txt
-- [ ] Données structurées
-- [ ] Textes alternatifs
+- [x] Titre et description par page
+- [x] Titres et descriptions modifiables dans l'administration
+- [x] URL propres et canoniques, Open Graph
+- [x] Sitemap XML et robots.txt
+- [x] Données structurées
+- [x] Textes alternatifs
 
 ## Notifications
 

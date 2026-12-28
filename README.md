@@ -1,6 +1,6 @@
 # ALI METAL
 
-Site vitrine, portfolio et administration d'ALI METAL, réalisés avec Laravel 13.
+Site vitrine, portfolio, catalogue de matériaux et administration d'ALI METAL, réalisés avec Laravel 13.
 
 ## Prérequis
 
@@ -31,6 +31,14 @@ php artisan serve
 ```
 
 Le site répond sur http://localhost:8000.
+
+## Administration
+
+```sh
+php artisan ali:create-admin
+```
+
+La commande demande l'email, le nom et le mot de passe, en saisie masquée. Relancée avec un email existant, elle change son mot de passe. Connexion : http://localhost:8000/admin/connexion
 
 ## Tests
 

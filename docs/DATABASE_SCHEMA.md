@@ -9,6 +9,8 @@ Encodage `utf8mb4`. Toutes les tables métier ont une clé `id` et les colonnes 
 ```text
 services 1 ──── n projects 1 ──── n project_images
 services 1 ──── n quote_requests   (facultatif)
+product_categories 1 ──── n products
+products n ──── n services         (product_service)
 settings   indépendante
 users      indépendante
 ```
@@ -92,6 +94,7 @@ Index : (`project_id`, `sort_order`).
 | email | string | nullable |
 | city | string | |
 | description | text | |
+| items | json | nullable, copie des articles de « Ma liste » avec quantités et prix du jour |
 | attachment_path | string | nullable, disque privé |
 | attachment_name | string | nullable, nom d'origine |
 | attachment_mime | string | nullable |
@@ -101,6 +104,30 @@ Index : (`project_id`, `sort_order`).
 Index : (`status`, `created_at`).
 
 L'énumération PHP `QuoteStatus` définit les statuts et leurs libellés français. Une demande « non traitée » a le statut `new`.
+
+## product_categories
+
+`name`, `slug` unique, `description` (300, nullable), `is_demo`, `sort_order`, `is_published`.
+
+## products
+
+| Colonne | Type | Règle |
+|---|---|---|
+| product_category_id | clé étrangère | suppression refusée si la famille a des articles |
+| name, slug | string | slug unique |
+| reference | string(60) | nullable |
+| summary | string(200) | |
+| description | text | nullable |
+| unit | string | `ProductUnit` : pièce, barre, mètre, m², etc. |
+| price_type | string | `fixed`, `from`, `on_request` |
+| price | unsigned int | FCFA, null si sur demande |
+| price_updated_on | date | automatique |
+| availability | string | `in_stock`, `on_order` |
+| image_path, image_alt, image_is_demo | | comme `services` |
+| is_demo | boolean | article et prix d'exemple |
+| is_featured, sort_order, is_published | | |
+
+Un article n'est visible que si sa famille est publiée.
 
 ## settings
 

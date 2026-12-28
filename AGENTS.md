@@ -4,7 +4,7 @@
 
 ## Contexte
 
-Site vitrine, portfolio, demande de devis et administration pour ALI METAL, entreprise de métallerie, menuiserie aluminium et métallique, vitrerie et ferronnerie basée à Yaoundé, active dans tout le Cameroun. L'administrateur n'est pas développeur. Tout le texte visible est en français.
+Site vitrine, portfolio, demande de devis, catalogue de matériaux et administration pour ALI METAL, entreprise de métallerie, menuiserie aluminium et métallique, vitrerie et ferronnerie basée à Yaoundé, active dans tout le Cameroun. L'administrateur n'est pas développeur. Tout le texte visible est en français.
 
 ## Stack
 
@@ -41,7 +41,9 @@ Haut de gamme, sobre, mobile d'abord. Noir `#101113`, anthracite `#17191C`, gris
 
 ## État actuel
 
-Étapes B, C et E terminées : socle Laravel, système de design, base de données, modèles, stockage des images et contenus de départ. Les pages publiques et l'administration restent à développer.
+Étapes B à F terminées : socle, design, base de données, site public, catalogue de matériaux avec « Ma liste », administration. Reste G (intégration), H (contrôles complets) et I (documentation et déploiement).
+
+Les articles et les prix du catalogue sont des exemples (`is_demo`), voir `database/demo/CREDITS.md`. Aucun paiement ni commande en ligne.
 
 Planche de style, en local seulement : `/_design`, `/_design/admin`, `/_design/connexion`. Réutiliser ses composants avant d'en créer.
 
@@ -53,6 +55,7 @@ npm run dev              # assets en développement
 npm run build            # assets de production
 php artisan migrate
 php artisan db:seed      # prestations, et démonstration hors production
+php artisan ali:create-admin   # administrateur, mot de passe en saisie masquée
 php artisan ali:remove-demo
 php artisan test         # utilise la base ali_metal_test
 vendor/bin/pint          # mise en forme du code

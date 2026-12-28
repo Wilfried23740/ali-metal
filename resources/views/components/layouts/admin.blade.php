@@ -1,7 +1,8 @@
-@props(['title'])
+{{-- $newQuotes vient de AdminLayoutComposer. $back : [url, libellé] de la page parente. --}}
+@props(['title', 'back' => null])
 
 @php
-    $links = ['admin' => 'Tableau de bord', 'admin/demandes' => 'Demandes de devis', 'admin/realisations' => 'Réalisations', 'admin/prestations' => 'Prestations', 'admin/parametres' => 'Paramètres'];
+    $links = ['admin' => 'Tableau de bord', 'admin/demandes' => 'Demandes', 'admin/realisations' => 'Réalisations', 'admin/prestations' => 'Prestations', 'admin/articles' => 'Articles et prix', 'admin/parametres' => 'Paramètres', 'admin/compte' => 'Mon compte'];
 @endphp
 
 <!DOCTYPE html>
@@ -25,16 +26,21 @@
         <nav id="menu-admin" aria-label="Administration" class="hidden px-3 pb-5 lg:block" :class="open && '!block'">
             @foreach ($links as $path => $label)
                 <a href="{{ url($path) }}" @if (request()->is($path, ...($path === 'admin' ? [] : ["$path/*"]))) aria-current="page" @endif
-                   class="flex min-h-11 items-center rounded-sm px-3 font-semibold hover:bg-paper aria-[current=page]:bg-coal aria-[current=page]:text-paper">{{ $label }}</a>
+                   class="flex min-h-11 items-center justify-between gap-2 rounded-sm px-3 font-semibold hover:bg-paper aria-[current=page]:bg-coal aria-[current=page]:text-paper">{{ $label }}
+                    @if ($path === 'admin/demandes' && $newQuotes)<x-ui.badge tone="new">{{ $newQuotes }}<span class="sr-only"> à traiter</span></x-ui.badge>@endif</a>
             @endforeach
             <a href="{{ url('/') }}" class="mt-4 flex min-h-11 items-center px-3 text-steel-dark underline">Voir le site</a>
+            <form method="post" action="{{ route('logout') }}">@csrf <button type="submit" class="flex min-h-11 items-center px-3 text-steel-dark underline">Se déconnecter</button></form>
         </nav>
     </div>
     <main id="contenu" tabindex="-1" class="min-w-0 p-5 outline-none md:p-8">
+        @if ($back)<p><a href="{{ $back[0] }}" class="inline-flex min-h-11 items-center text-steel-dark underline">Retour : {{ $back[1] }}</a></p>@endif
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
             <h1 class="text-2xl font-extrabold">{{ $title }}</h1>
             {{ $actions ?? '' }}
         </div>
+        @if (session('status'))<x-ui.alert class="mb-6">{{ session('status') }}</x-ui.alert>@endif
+        @if (session('error'))<x-ui.alert tone="danger" class="mb-6">{{ session('error') }}</x-ui.alert>@endif
         {{ $slot }}
     </main>
 </body>

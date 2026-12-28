@@ -22,6 +22,11 @@ class ImageStorage
      */
     public function store(string $source, string $directory): string
     {
+        // Une photo de téléphone occupe jusqu'à 160 Mo une fois décodée.
+        if (ini_parse_quantity($limit = (string) ini_get('memory_limit')) < 384 * 1024 ** 2 && $limit !== '-1') {
+            @ini_set('memory_limit', '384M');
+        }
+
         $image = ImageManager::usingDriver(Driver::class)->decodePath($source)->scaleDown(width: max(Picture::WIDTHS));
         $path = sprintf('%s/%s_%dx%d', $directory, Str::lower(Str::random(24)), $image->width(), $image->height());
 

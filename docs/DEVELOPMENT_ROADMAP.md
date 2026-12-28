@@ -10,8 +10,8 @@ La création de la base (E) passe avant le site public (D), car les pages publiq
 | 2 | B. Initialisation | Terminée |
 | 3 | C. Identité visuelle | Terminée et validée |
 | 4 | E. Base de données | Terminée |
-| 5 | D. Site public | À faire |
-| 6 | F. Administration | À faire |
+| 5 | D. Site public | Terminée |
+| 6 | F. Administration et catalogue de matériaux | Terminée |
 | 7 | G. Intégration | À faire |
 | 8 | H. Tests et corrections | À faire |
 | 9 | I. Documentation et déploiement | À faire |
@@ -55,6 +55,7 @@ Prérequis : `pdo_mysql` active et MySQL démarré.
 
 - Authentification et commande de création d'un administrateur.
 - Tableau de bord, prestations, réalisations, photos, devis, paramètres.
+- Catalogue de matériaux avec prix et « Ma liste », ajoutés à la demande du responsable du projet le 29 décembre 2026.
 
 **Validation** : chaque route refuse les visiteurs et les comptes non autorisés ; envoi et suppression d'images vérifiés jusqu'aux fichiers sur le disque.
 

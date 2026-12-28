@@ -1,6 +1,6 @@
 # Architecture
 
-Statut : le socle technique et le système de design sont en place. L'organisation décrite ci-dessous est la cible ; les dossiers métier seront créés aux étapes suivantes.
+Statut : le socle, la base de données, le site public, le catalogue et l'administration sont en place.
 
 ## Vue d'ensemble
 
@@ -31,8 +31,9 @@ app/
     Requests/           validation, séparée entre Public et Admin
   Models/               HasSlug (dans Concerns), User, Service, Project, ProjectImage, QuoteRequest, Setting
   Policies/             une par ressource administrée
-  Services/             ImageStorage, SettingsRepository, QuoteSubmission (à venir)
-  Support/              Picture ; Seo et WhatsAppLink (à venir)
+  Services/             ImageStorage, SettingsRepository, QuoteSubmission, ProjectPhotos, MaterialList, DemoContent
+  Support/              Picture, Seo, WhatsAppLink, Money, Mailer
+  View/Composers/       PublicLayoutComposer, AdminLayoutComposer : données communes des gabarits
 resources/
   css/                  theme.css (jetons communs), public.css, admin.css
   js/                   public.js, admin.js
@@ -57,7 +58,7 @@ routes/
 - **Modèle** : relations, conversions de types, filtres comme `published()`.
 - **Vue** : affichage seul, sans requête SQL.
 
-## Routes prévues
+## Routes
 
 | URL | Page |
 |---|---|
@@ -65,6 +66,8 @@ routes/
 | `/a-propos` | À propos |
 | `/prestations`, `/prestations/{slug}` | Liste et détail |
 | `/realisations`, `/realisations/{slug}` | Portfolio et détail ; filtre `?categorie={slug}` |
+| `/materiaux`, `/materiaux/{slug}` | Catalogue et détail ; filtres `?famille={slug}` et `?q=` |
+| `/ma-liste` | Articles choisis, total indicatif et envoi |
 | `/contact` | Coordonnées et formulaire de devis |
 | `/mentions-legales` | Mentions légales |
 | `/sitemap.xml`, `/robots.txt` | Référencement |
@@ -82,6 +85,12 @@ Le filtre du portfolio passe par l'URL : il fonctionne sans JavaScript, se parta
 5. Lors d'un remplacement ou d'une suppression, effacement des anciens fichiers une fois la base mise à jour.
 
 Le SVG est refusé, car il peut contenir du code.
+
+## Catalogue et « Ma liste »
+
+Les articles sont classés par famille et reliés aux prestations. Un prix est fixe, « à partir de » ou sur demande. Sa date change automatiquement avec lui.
+
+« Ma liste » est un cookie chiffré, conservé 30 jours, qui contient seulement des identifiants et des quantités : les prix sont toujours relus dans le catalogue. À l'envoi, la demande rejoint `quote_requests` avec une copie des articles et des prix du jour. `MaterialList` lit la requête en cours : l'injecter dans les méthodes, jamais dans un constructeur de contrôleur.
 
 ## Pièces jointes des devis
 

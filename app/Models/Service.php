@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSingleImage;
 use App\Models\Concerns\HasSlug;
-use App\Services\ImageStorage;
-use App\Support\Picture;
 use Database\Factories\ServiceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** Prestation de l'entreprise, qui sert aussi de catégorie au portfolio. */
@@ -17,20 +17,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Service extends Model
 {
     /** @use HasFactory<ServiceFactory> */
-    use HasFactory, HasSlug;
+    use HasFactory, HasSingleImage, HasSlug;
 
     protected $attributes = ['works' => '[]'];
-
-    protected static function booted(): void
-    {
-        static::updated(function (self $service): void {
-            if ($service->wasChanged('image_path')) {
-                app(ImageStorage::class)->deleteAfterCommit($service->getPrevious()['image_path'] ?? null);
-            }
-        });
-
-        static::deleted(fn (self $service) => app(ImageStorage::class)->deleteAfterCommit($service->image_path));
-    }
 
     protected function casts(): array
     {
@@ -45,6 +34,12 @@ class Service extends Model
     public function projects(): HasMany
     {
         return $this->hasMany(Project::class);
+    }
+
+    /** Articles de la boutique utilisés pour cette prestation. */
+    public function products(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class);
     }
 
     public function quoteRequests(): HasMany
@@ -62,8 +57,15 @@ class Service extends Model
         $query->orderBy('sort_order')->orderBy('id');
     }
 
-    public function picture(): ?Picture
+    /** Dessin affiché à la place d'une photo manquante (composant public/elevation). */
+    public function drawing(): string
     {
-        return Picture::from($this->image_path);
+        return match (true) {
+            str_contains($this->slug, 'metallique') && ! str_contains($this->slug, 'fabrication') => 'door',
+            str_contains($this->slug, 'vitre') => 'facade',
+            str_contains($this->slug, 'ferronnerie') => 'gate',
+            str_contains($this->slug, 'soudure') => 'beam',
+            default => 'window',
+        };
     }
 }

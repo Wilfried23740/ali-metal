@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Support\Picture;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -9,6 +11,8 @@ use Tests\TestCase;
 
 class ComponentsTest extends TestCase
 {
+    use RefreshDatabase;
+
     #[TestWith(['/_design', 'Planche de style'])]
     #[TestWith(['/_design/admin', 'Demandes de devis'])]
     #[TestWith(['/_design/connexion', 'Se connecter'])]
@@ -30,8 +34,8 @@ class ComponentsTest extends TestCase
 
     public function test_demo_images_are_labelled_for_visitors(): void
     {
-        $this->blade('<x-public.media src="/a.webp" demo/>')->assertSee('Illustration');
-        $this->blade('<x-public.media src="/a.webp"/>')->assertDontSee('Illustration');
+        $this->blade('<x-public.media :picture="$p" demo/>', ['p' => Picture::from('a_1200x900')])->assertSee('Illustration');
+        $this->blade('<x-public.media :picture="$p"/>', ['p' => Picture::from('a_1200x900')])->assertDontSee('Illustration');
     }
 
     public function test_field_links_its_error_and_escapes_values(): void
