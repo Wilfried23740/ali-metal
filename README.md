@@ -1,0 +1,44 @@
+# ALI METAL
+
+Site vitrine, portfolio et administration d'ALI METAL, réalisés avec Laravel 13.
+
+## Prérequis
+
+- PHP 8.3 ou plus, avec `pdo_mysql`, `gd`, `exif`, `fileinfo`, `mbstring`, `intl` et `zip`
+- Composer 2
+- MySQL 8 ou MariaDB
+- Node.js 20.19+ ou 22.12+
+
+## Installation
+
+1. Créer deux bases vides en `utf8mb4` : `ali_metal` et `ali_metal_test`.
+2. Installer les dépendances et préparer la configuration :
+
+```sh
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
+
+3. Renseigner l'accès MySQL dans `.env`, puis lancer :
+
+```sh
+php artisan migrate
+npm run build
+php artisan serve
+```
+
+Le site répond sur http://localhost:8000.
+
+## Tests
+
+```sh
+php artisan test
+```
+
+Les tests vident et recréent la base `ali_metal_test`, jamais `ali_metal`.
+
+## Documentation
+
+Les règles de développement sont dans `AGENTS.md`, l'architecture et l'avancement dans `docs/`.
