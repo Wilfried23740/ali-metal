@@ -1,0 +1,77 @@
+/* Jetons partagés par le site public et l'administration. */
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+
+    --color-ink: #101113;
+    --color-coal: #17191c;
+    --color-coal-soft: #24272b;
+    --color-steel: #777d84;
+    --color-steel-dark: #545a61;
+    --color-steel-light: #a9aeb4;
+    --color-line: #d8d9d6;
+    --color-paper: #f7f7f5;
+    --color-alu: #e6e9eb;
+    --color-glass: #dce9ef;
+    --color-glass-dark: #2b586b;
+    --color-copper: #d97736;
+    --color-copper-light: #e78c50;
+    --color-copper-dark: #97460f;
+    --color-danger: #a92a22;
+    --color-success: #216544;
+
+    --radius-sm: 2px;
+}
+
+@layer base {
+    :root {
+        --focus: var(--color-copper-dark);
+    }
+
+    .on-dark {
+        --focus: var(--color-copper-light);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    /* 16px minimum : évite le zoom automatique d'iOS sur les champs. */
+    .control {
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.625rem 0.875rem;
+        border: 1px solid var(--color-steel);
+        border-radius: 2px;
+        background: #fff;
+        color: var(--color-ink);
+        font-size: 1rem;
+    }
+
+    .control[aria-invalid='true'] {
+        border-color: var(--color-danger);
+        box-shadow: inset 0 0 0 1px var(--color-danger);
+    }
+
+    .control:disabled {
+        background: var(--color-paper);
+        color: var(--color-steel-dark);
+        cursor: not-allowed;
+    }
+}

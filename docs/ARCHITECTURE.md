@@ -1,6 +1,6 @@
 # Architecture
 
-Statut : le socle technique est installé. L'organisation décrite ci-dessous est la cible ; les dossiers métier seront créés aux étapes suivantes.
+Statut : le socle technique et le système de design sont en place. L'organisation décrite ci-dessous est la cible ; les dossiers métier seront créés aux étapes suivantes.
 
 ## Vue d'ensemble
 
@@ -29,18 +29,19 @@ app/
     Controllers/Auth/   connexion, déconnexion, mot de passe oublié
     Middleware/         accès administrateur, en-têtes de sécurité
     Requests/           validation, séparée entre Public et Admin
-  Models/               User, Service, Project, ProjectImage, QuoteRequest, Setting
+  Models/               HasSlug (dans Concerns), User, Service, Project, ProjectImage, QuoteRequest, Setting
   Policies/             une par ressource administrée
-  Services/             ImageStorage, SettingsRepository, QuoteSubmission
-  Support/              Seo, WhatsAppLink
+  Services/             ImageStorage, SettingsRepository, QuoteSubmission (à venir)
+  Support/              Picture ; Seo et WhatsAppLink (à venir)
 resources/
-  css/                  public.css, admin.css
+  css/                  theme.css (jetons communs), public.css, admin.css
   js/                   public.js, admin.js
   views/
     components/ui/      éléments communs : bouton, champ, badge
     components/public/  en-tête, pied de page, cartes, visionneuse
     components/admin/   navigation, tableaux, envoi d'images
-    layouts/            public, admin, auth
+    components/layouts/ gabarits public, admin, auth
+    design/             planche de style, hors production
     public/  admin/  auth/  errors/
 routes/
   web.php  admin.php  auth.php
@@ -117,8 +118,12 @@ Titre et description par page, URL canonique, Open Graph, sitemap généré depu
 | Anthracite | `#17191C` |
 | Gris métallique | `#777D84` |
 | Fond clair | `#F7F7F5` |
+| Aluminium : ouverture, fond des dessins et des produits | `#E6E9EB` |
+| Verre : bandeaux et informations | `#DCE9EF`, texte `#2B586B` |
 | Accent cuivre | `#D97736` |
 
-Police : Manrope. Le cuivre sert aux actions et aux repères, pas aux grandes surfaces. Le blanc sur `#D97736` manque de contraste pour du texte courant : les boutons cuivre auront un texte anthracite. Les contrastes seront contrôlés à l'étape C.
+Police : Manrope. Les pages sont claires ; le pied de page est sombre. L'accueil s'ouvre sur une photo d'ouvrage. Le cuivre sert aux actions et aux repères, pas aux grandes surfaces. Le blanc sur `#D97736` manque de contraste pour du texte courant : les boutons cuivre auront un texte anthracite. Sur fond clair, le texte cuivre utilise `#97460F`. `ContrastTest` vérifie les couples de couleurs au niveau AA.
+
+Signature visuelle : angles francs, coin coupé en biais sur les photos de réalisations, dessins d'élévation cotés lorsqu'une photo manque.
 
 L'administration a sa propre feuille de style : fond clair, densité plus forte, priorité à la lisibilité.

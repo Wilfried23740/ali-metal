@@ -33,7 +33,7 @@ Une case est cochée seulement lorsque la fonctionnalité est développée **et*
 - [ ] Badge « Image de démonstration » dans l'administration
 - [ ] Mention « Illustration » sur le site public
 - [ ] Indicateur retiré lorsqu'une photo réelle remplace l'image
-- [ ] Commande de suppression des contenus de démonstration
+- [x] Commande de suppression des contenus de démonstration
 
 ## Référencement
 

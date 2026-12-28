@@ -34,7 +34,7 @@ Voir `DATABASE_SCHEMA.md`.
 
 ## D-08. Démonstration signalée aussi au public
 
-Un badge limité à l'administration laisserait croire aux visiteurs que les illustrations sont de vrais chantiers. Le site public affiche donc la mention « Illustration ». Les réalisations de démonstration ne sont pas indexées, et leur seeder refuse de s'exécuter en production.
+Un badge limité à l'administration laisserait croire aux visiteurs que les illustrations sont de vrais chantiers. Le site public affiche donc la mention « Illustration ». Les réalisations de démonstration ne sont pas indexées, et ne sont installées en production que sur demande explicite : `php artisan db:seed --class=DemoSeeder`. Elles se retirent avec `php artisan ali:remove-demo`.
 
 ## D-09. Images réencodées en WebP
 
@@ -63,3 +63,27 @@ L'optimisation de Composer est très lente sur le poste de développement. Elle 
 ## D-15. Pas de file d'attente
 
 Aucun traitement différé n'est prévu. La table des tâches de Laravel a été retirée et `QUEUE_CONNECTION` vaut `sync`.
+
+## D-16. Dessins d'élévation à la place des photos manquantes
+
+Une prestation ou une réalisation sans photo affiche un dessin technique d'ouvrage. Il reste élégant, ne dépend d'aucun service externe et ne peut pas passer pour un vrai chantier.
+
+## D-17. Logo provisoire
+
+Le symbole cuivre qui accompagne le nom est provisoire. Le logo de l'entreprise, envoyé dans les paramètres, le remplacera.
+
+## D-18. Charte éclaircie
+
+La première version, très sombre, évoquait la soudure et la ferronnerie mais peu l'aluminium et le verre. Après comparaison avec des sites du secteur, les pages passent sur fond clair, avec un gris aluminium et un bleu verre discret. Le cuivre reste réservé aux actions.
+
+## D-19. Vente de matériaux envisagée
+
+Le client pourrait vendre plus tard des matériaux. Rien n'est développé : la planche de style contient seulement un exemple. Un catalogue s'ajouterait avec ses propres tables, sans modifier les prestations ni les réalisations. Première version conseillée : commande par devis ou WhatsApp, sans paiement en ligne.
+
+## D-20. Photos de démonstration
+
+Elles sont dans `database/demo/images` et leur origine est notée dans `database/demo/CREDITS.md`. Ce sont des images générées par IA, fournies par le responsable du projet. Elles peuvent être mises en ligne provisoirement, avec la mention « Illustration », jusqu'à l'arrivée des photos réelles.
+
+## D-21. Ouverture en image plein écran
+
+À la demande du responsable du projet, la photo occupe toute la largeur et le texte est posé dessus. Un voile anthracite suit la position du texte. Contraste mesuré de 360 à 1440 pixels sur l'image actuelle : 7:1 au minimum. Une photo de remplacement devrait mesurer au moins 1920 pixels de large, avec l'ouvrage au centre ou à droite.

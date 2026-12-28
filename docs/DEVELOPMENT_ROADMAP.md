@@ -8,8 +8,8 @@ La création de la base (E) passe avant le site public (D), car les pages publiq
 |---|---|---|
 | 1 | A. Audit et planification | Terminée |
 | 2 | B. Initialisation | Terminée |
-| 3 | C. Identité visuelle | À faire |
-| 4 | E. Base de données | À faire |
+| 3 | C. Identité visuelle | Terminée et validée |
+| 4 | E. Base de données | Terminée |
 | 5 | D. Site public | À faire |
 | 6 | F. Administration | À faire |
 | 7 | G. Intégration | À faire |
@@ -39,8 +39,8 @@ Prérequis : `pdo_mysql` active et MySQL démarré.
 ## E. Base de données
 
 - Créer migrations, modèles, énumération, factories et policies.
-- Créer un seeder de référence (cinq prestations, paramètres sans coordonnées inventées) et un seeder de démonstration refusé en production.
-- Réunir des photos libres de droits, stockées localement, avec sources et licences consignées.
+- Créer un seeder de référence (cinq prestations, paramètres sans coordonnées inventées) et un seeder de démonstration, à demander explicitement en production.
+- Intégrer les images d'illustration, avec leur origine consignée.
 
 **Validation** : migrations et retours arrière sur MySQL, relations et contraintes testées.
 

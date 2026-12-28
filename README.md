@@ -24,7 +24,8 @@ php artisan key:generate
 3. Renseigner l'accès MySQL dans `.env`, puis lancer :
 
 ```sh
-php artisan migrate
+php artisan migrate --seed
+php artisan storage:link
 npm run build
 php artisan serve
 ```

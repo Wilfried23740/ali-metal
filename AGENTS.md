@@ -37,11 +37,13 @@ Composer est fixé à la plateforme PHP 8.3 : ne pas utiliser de syntaxe propre 
 
 ## Direction artistique
 
-Haut de gamme, sobre, mobile d'abord. Noir `#101113`, anthracite `#17191C`, gris `#777D84`, blanc cassé `#F7F7F5`, cuivre `#D97736`. Police Manrope. Texte anthracite sur les boutons cuivre. Animations discrètes, respect de `prefers-reduced-motion`.
+Haut de gamme, sobre, mobile d'abord. Noir `#101113`, anthracite `#17191C`, gris `#777D84`, blanc cassé `#F7F7F5`, aluminium `#E6E9EB`, verre `#DCE9EF` / `#2B586B`, cuivre `#D97736`. Pages claires, pied de page sombre, photos d'abord et dessins en secours. Coin coupé réservé aux réalisations. Police Manrope. Texte anthracite sur les boutons cuivre. Animations discrètes, respect de `prefers-reduced-motion`.
 
 ## État actuel
 
-Étape B terminée : socle Laravel, langue française, base de données, page d'attente. Aucune fonctionnalité métier n'est encore développée.
+Étapes B, C et E terminées : socle Laravel, système de design, base de données, modèles, stockage des images et contenus de départ. Les pages publiques et l'administration restent à développer.
+
+Planche de style, en local seulement : `/_design`, `/_design/admin`, `/_design/connexion`. Réutiliser ses composants avant d'en créer.
 
 ## Commandes
 
@@ -50,6 +52,8 @@ php artisan serve        # http://localhost:8000
 npm run dev              # assets en développement
 npm run build            # assets de production
 php artisan migrate
+php artisan db:seed      # prestations, et démonstration hors production
+php artisan ali:remove-demo
 php artisan test         # utilise la base ali_metal_test
 vendor/bin/pint          # mise en forme du code
 ```

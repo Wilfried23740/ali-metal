@@ -1,6 +1,6 @@
 # Modèle de données
 
-Statut : proposition, à aligner sur les migrations à l'étape de création de la base.
+Statut : appliqué. Ce document décrit les migrations existantes.
 
 Encodage `utf8mb4`. Toutes les tables métier ont une clé `id` et les colonnes `created_at` et `updated_at`.
 
@@ -67,9 +67,8 @@ Index : (`is_published`, `completed_on`) et `service_id`.
 | Colonne | Type | Règle |
 |---|---|---|
 | project_id | clé étrangère | suppression en cascade |
-| path | string | base du nom, commune aux trois largeurs |
+| path | string | chemin de l'image, voir plus bas |
 | alt | string | nullable |
-| width, height | unsigned int | évitent les décalages d'affichage |
 | is_demo | boolean | faux par défaut |
 | sort_order | unsigned int | |
 
@@ -77,7 +76,9 @@ Index : (`project_id`, `sort_order`).
 
 **Couverture** : c'est la première image dans l'ordre d'affichage. « Définir comme couverture » place l'image en tête. Il ne peut donc jamais y avoir deux couvertures, ni aucune quand des images existent.
 
-**Fichiers** : la cascade SQL n'efface pas les fichiers. La suppression d'une réalisation passe par `ImageStorage`, qui retire aussi les images du disque.
+**Chemin** : il contient les dimensions de la plus grande version, par exemple `projects/ab12_1448x1086`. La classe `Picture` en déduit les fichiers et l'attribut `srcset`. `services.image_path` et le paramètre `hero_image` suivent la même règle.
+
+**Fichiers** : la cascade SQL n'efface pas les fichiers. Supprimer une réalisation avec Eloquent (`$project->delete()`) supprime aussi ses images du disque. Ne pas utiliser de suppression en masse par requête.
 
 ## quote_requests
 
@@ -108,7 +109,7 @@ L'énumération PHP `QuoteStatus` définit les statuts et leurs libellés franç
 | key | string | unique |
 | value | text | nullable |
 
-Clés prévues : nom commercial, logo, slogan, description, téléphone, WhatsApp, email, adresse, ville, zone d'intervention, réseaux sociaux, texte du pied de page, textes de la page À propos, mentions légales. Une liste déclarée dans le code fixe les clés acceptées et leur validation.
+`config/company.php` fixe les clés acceptées et leurs valeurs par défaut. `SettingsRepository` les lit et les écrit, avec un cache.
 
 ## Tables écartées
 

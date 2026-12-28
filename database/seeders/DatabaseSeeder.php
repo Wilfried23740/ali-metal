@@ -11,6 +11,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $this->call(ServiceSeeder::class);
+
+        // En production, la démonstration doit être demandée explicitement :
+        // php artisan db:seed --class=DemoSeeder
+        if (! app()->isProduction()) {
+            $this->call(DemoSeeder::class);
+        }
     }
 }
