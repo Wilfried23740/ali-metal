@@ -20,8 +20,12 @@ class SecurityHeaders
             'Permissions-Policy' => 'camera=(), geolocation=(), microphone=()',
         ]);
 
-        if ($request->secure() && app()->isProduction()) {
+        if (app()->isProduction() && str_starts_with((string) config('app.url'), 'https://')) {
             $response->headers->set('Strict-Transport-Security', 'max-age=15552000');
+        }
+
+        if (config('app.search_hidden')) {
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
 
         // Le serveur de développement de Vite et la page d'erreur détaillée utilisent des scripts en ligne.

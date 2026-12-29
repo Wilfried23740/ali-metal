@@ -25,7 +25,7 @@
                 @if ($quote->description)<div class="whitespace-pre-line break-words leading-relaxed">{{ $quote->description }}</div>@endif
                 @if ($quote->attachment_path)
                     <div class="flex flex-wrap items-center justify-between gap-3 border border-line p-4">
-                        <p class="min-w-0"><span class="block break-all font-bold">{{ $quote->attachment_name }}</span><span class="text-sm text-steel-dark">{{ Number::fileSize($quote->attachment_size) }}</span></p>
+                        <p class="min-w-0"><span class="block break-all font-bold">{{ $quote->attachment_name }}</span><span class="text-sm text-steel-dark">{{ number_format(max(1, $quote->attachment_size / 1024), 0, ',', ' ') }} Ko</span></p>
                         <x-ui.button size="sm" variant="outline" :href="route('admin.quotes.attachment', $quote)">Télécharger</x-ui.button>
                     </div>
                 @endif

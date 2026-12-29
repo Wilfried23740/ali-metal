@@ -26,9 +26,12 @@ class SitemapController extends Controller
 
     public function robots(): Response
     {
-        $lines = app()->isProduction()
-            ? ['User-agent: *', 'Disallow: /admin', '', 'Sitemap: '.route('sitemap')]
-            : ['User-agent: *', 'Disallow: /'];
+        $lines = match (true) {
+            ! app()->isProduction() => ['User-agent: *', 'Disallow: /'],
+            // Les pages restent lisibles : un moteur doit pouvoir y lire l'interdiction de les afficher.
+            config('app.search_hidden') => ['User-agent: *', 'Disallow: /admin'],
+            default => ['User-agent: *', 'Disallow: /admin', '', 'Sitemap: '.route('sitemap')],
+        };
 
         return response(implode("\n", $lines)."\n")->header('Content-Type', 'text/plain');
     }
