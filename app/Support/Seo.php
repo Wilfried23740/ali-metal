@@ -21,7 +21,7 @@ final class Seo
             'name' => $company['name'],
             'url' => url('/'),
             'description' => $company['description'],
-            'logo' => Picture::from($company['logo'])?->url(),
+            'logo' => Picture::from($company['logo'])?->url() ?? asset('images/logo.webp'),
             'image' => $image,
             'telephone' => $company['phone'],
             'email' => $company['email'],

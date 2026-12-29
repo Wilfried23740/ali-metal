@@ -4,7 +4,7 @@ Audit réalisé le 28 décembre 2026, avant toute écriture de code. Les tableau
 
 ## Conclusion
 
-Le poste convient au développement d'ALI METAL avec Laravel 13 et MySQL. Deux actions sont nécessaires avant l'initialisation : activer l'extension PHP `pdo_mysql` et démarrer le service MySQL de WAMP.
+Le poste convient au développement d'ALI METALU avec Laravel 13 et MySQL. Deux actions sont nécessaires avant l'initialisation : activer l'extension PHP `pdo_mysql` et démarrer le service MySQL de WAMP.
 
 ## État du dossier projet
 

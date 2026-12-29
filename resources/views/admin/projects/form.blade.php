@@ -27,7 +27,7 @@
         <x-admin.panel title="Publication">
             <x-ui.checkbox name="is_published" label="Visible sur le site" :checked="$project->is_published" hint="Décochée, la réalisation reste un brouillon."/>
             <x-ui.checkbox name="is_featured" label="Mettre en avant à l'accueil" :checked="$project->is_featured"/>
-            <x-ui.checkbox name="is_demo" label="Réalisation d'exemple" :checked="$project->is_demo" hint="Affiche « Illustration » sur le site. À décocher seulement pour un vrai chantier."/>
+            <x-ui.checkbox name="is_demo" label="Réalisation d'exemple" :checked="$project->is_demo" hint="Signalée dans l'administration seulement, et masquée aux moteurs de recherche. À décocher pour un vrai chantier."/>
         </x-admin.panel>
         <x-admin.seo :model="$project"/>
     </x-admin.form>

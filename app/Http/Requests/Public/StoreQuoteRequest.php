@@ -86,6 +86,6 @@ class StoreQuoteRequest extends FormRequest
 
     protected function getRedirectUrl(): string
     {
-        return route('contact').'#devis';
+        return route('quote').'#devis';
     }
 }

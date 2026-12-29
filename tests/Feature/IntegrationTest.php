@@ -35,9 +35,9 @@ class IntegrationTest extends TestCase
         $project = Project::factory()->for($service)->create(['title' => 'Portail visible']);
         $product = Product::factory()->create(['name' => 'Article lié']);
         $product->services()->attach($service);
-        $pages = ['/', '/prestations', '/contact', '/realisations', '/a-propos', "/materiaux/$product->slug", '/sitemap.xml'];
+        $pages = ['/', '/prestations', '/demander-un-devis', '/realisations', '/a-propos', "/materiaux/$product->slug", '/sitemap.xml'];
 
-        foreach (['/', '/prestations', '/contact', "/materiaux/$product->slug"] as $url) {
+        foreach (['/', '/prestations', '/demander-un-devis', "/materiaux/$product->slug"] as $url) {
             $this->get($url)->assertOk()->assertSee('Ferronnerie');
         }
         $this->get('/realisations')->assertSee('Portail visible');
@@ -65,7 +65,7 @@ class IntegrationTest extends TestCase
     {
         $service = Service::factory()->create();
         $featured = Project::factory()->for($service)->create(['title' => 'Chantier choisi', 'is_featured' => true]);
-        Project::factory(3)->for($service)->create();
+        Project::factory(6)->for($service)->create();
         $product = Product::factory()->create(['name' => 'Article choisi', 'is_featured' => true]);
         Product::factory(4)->create(['product_category_id' => $product->product_category_id]);
 
@@ -78,8 +78,8 @@ class IntegrationTest extends TestCase
     {
         $this->put('/admin/parametres', ['name' => 'Nouveau Nom', 'phone' => '+237 600 00 00 00', 'email' => 'contact@example.test', 'city' => 'Douala', 'area' => 'Littoral', 'about' => 'Notre histoire'])->assertSessionHasNoErrors();
 
-        foreach (['/', '/prestations', '/materiaux', '/realisations', '/contact', '/a-propos', '/mentions-legales'] as $url) {
-            $this->get($url)->assertOk()->assertSee('Nouveau Nom')->assertDontSee('ALI METAL')->assertSee('tel:+237600000000')->assertSee('Douala')->assertDontSee('Yaoundé');
+        foreach (['/', '/prestations', '/materiaux', '/realisations', '/demander-un-devis', '/a-propos', '/mentions-legales'] as $url) {
+            $this->get($url)->assertOk()->assertSee('Nouveau Nom')->assertDontSee('ALI METALU')->assertSee('tel:+237600000000')->assertSee('Douala')->assertDontSee('Yaoundé');
         }
         $this->get('/a-propos')->assertSee('Notre histoire');
     }
@@ -90,7 +90,7 @@ class IntegrationTest extends TestCase
         $project = Project::factory()->create();
         $product = Product::factory()->create();
 
-        foreach (['/', '/a-propos', '/prestations', "/prestations/{$project->service->slug}", '/realisations', "/realisations/$project->slug", '/materiaux', "/materiaux/$product->slug", '/ma-liste', '/contact', '/mentions-legales'] as $url) {
+        foreach (['/', '/a-propos', '/prestations', "/prestations/{$project->service->slug}", '/realisations', "/realisations/$project->slug", '/materiaux', "/materiaux/$product->slug", '/ma-liste', '/demander-un-devis', '/mentions-legales'] as $url) {
             $html = $this->get($url)->assertOk()->assertDontSee('Nous trouver')->assertDontSee('mailto:')->assertDontSee('content=""', false)->getContent();
             $this->assertDoesNotMatchRegularExpression('#<(h1|h2|h3|p|dt|dd|title)[^>]*>\s*</\1>#', $html, "Élément vide sur $url");
         }
@@ -112,7 +112,7 @@ class IntegrationTest extends TestCase
     public function test_a_request_travels_from_the_public_form_to_the_dashboard(): void
     {
         $service = Service::factory()->create(['name' => 'Vitrerie']);
-        $this->post('/contact', ['full_name' => 'Personne Exemple', 'phone' => '600000000', 'city' => 'Kribi', 'service_id' => $service->id, 'description' => 'Une vitrine de trois mètres.', 'started_at' => Crypt::encryptString((string) now()->subMinute()->timestamp)])->assertSessionHas('quote_sent');
+        $this->post('/demander-un-devis', ['full_name' => 'Personne Exemple', 'phone' => '600000000', 'city' => 'Kribi', 'service_id' => $service->id, 'description' => 'Une vitrine de trois mètres.', 'started_at' => Crypt::encryptString((string) now()->subMinute()->timestamp)])->assertSessionHas('quote_sent');
         $quote = QuoteRequest::sole();
 
         $this->get('/admin')->assertSee('Personne Exemple')->assertSee('à traiter');

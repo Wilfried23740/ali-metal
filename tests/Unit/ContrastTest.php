@@ -11,11 +11,11 @@ class ContrastTest extends TestCase
     public static function pairs(): array
     {
         $pairs = [
-            ['ink', 'copper'], ['ink', 'copper-light'], ['paper', 'coal'], ['paper', 'coal-soft'],
-            ['copper', 'coal'], ['steel-light', 'coal'], ['steel-light', 'ink'], ['steel-dark', 'paper'],
-            ['steel-dark', 'white'], ['copper-dark', 'paper'], ['copper-dark', 'white'], ['coal', 'line'],
+            ['white', 'brand'], ['white', 'brand-dark'], ['paper', 'coal'], ['paper', 'coal-soft'],
+            ['brand-light', 'coal'], ['steel-light', 'coal'], ['steel-light', 'ink'], ['steel-dark', 'paper'],
+            ['steel-dark', 'white'], ['brand-dark', 'paper'], ['brand-dark', 'white'], ['coal', 'line'],
             ['white', 'danger'], ['white', 'success'], ['paper', 'success'],
-            ['glass-dark', 'glass'], ['coal', 'glass'], ['coal', 'alu'], ['steel-dark', 'alu'],
+            ['sand-dark', 'sand'], ['coal', 'sand'], ['coal', 'alu'], ['steel-dark', 'alu'],
         ];
 
         return array_combine(array_map(fn ($p) => "$p[0] sur $p[1]", $pairs), $pairs);

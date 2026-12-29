@@ -18,7 +18,7 @@
                         <li class="first:col-span-2">
                             {{-- Sans JavaScript, le lien ouvre simplement l'image. --}}
                             <a href="{{ $image->picture()->url() }}" @click.prevent="show({{ $loop->index }})" class="group block cursor-zoom-in" aria-label="Agrandir l'image {{ $loop->iteration }} sur {{ $pictures->count() }}">
-                                <x-public.media :picture="$image->picture()" :alt="$image->alt ?: $project->title" :demo="$project->is_demo || $image->is_demo" :eager="$loop->first" sizes="(min-width: 64rem) 60vw, 100vw" class="aspect-[4/3]"/>
+                                <x-public.media :picture="$image->picture()" :alt="$image->alt ?: $project->title" :eager="$loop->first" sizes="(min-width: 64rem) 60vw, 100vw" class="aspect-[4/3]"/>
                             </a>
                         </li>
                     @endforeach
@@ -35,7 +35,6 @@
                             @foreach ($pictures as $image)
                                 <figure x-show="index === {{ $loop->index }}" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-4">
                                     <img src="{{ $image->picture()->url() }}" alt="{{ $image->alt ?: $project->title }}" loading="lazy" class="min-h-0 max-w-full flex-initial object-contain">
-                                    @if ($project->is_demo || $image->is_demo)<figcaption><x-ui.badge tone="demo">Illustration</x-ui.badge></figcaption>@endif
                                 </figure>
                             @endforeach
                         </div>
@@ -57,20 +56,17 @@
                     <div class="flex justify-between gap-6 py-3"><dt class="text-steel-dark">{{ $label }}</dt><dd class="text-right font-bold">{{ $value }}</dd></div>
                 @endforeach
             </dl>
-            <x-ui.button :href="route('contact', ['prestation' => $project->service->slug]).'#devis'" class="mt-8 w-full">Demander un devis similaire</x-ui.button>
+            <x-ui.button :href="route('quote', ['prestation' => $project->service->slug]).'#devis'" class="mt-8 w-full">Demander un devis similaire</x-ui.button>
         </div>
     </article>
 
     @if ($similar->isNotEmpty())
-        <section class="bg-white py-16 md:py-24">
+        <section class="bg-white py-14 md:py-20">
             <div class="shell">
                 <x-public.heading title="Réalisations similaires"/>
-                <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($similar as $other)
-                        <x-public.project-card :project="$other"/>
-                    @endforeach
-                </div>
+                <div class="mt-8"><x-public.project-row :projects="$similar"/></div>
             </div>
         </section>
     @endif
+    <x-public.call-to-action/>
 </x-layouts.public>

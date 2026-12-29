@@ -13,7 +13,7 @@
 </head>
 <body class="grid min-h-dvh place-items-center bg-coal p-5 font-sans text-coal antialiased">
     <main class="w-full max-w-md">
-        <x-ui.logo class="mb-6 text-paper"/>
+        <x-ui.logo light class="mb-6 h-28"/>
         <div class="rounded-sm bg-white p-6 sm:p-8">
             <h1 class="mb-6 text-2xl font-extrabold">{{ $title }}</h1>
             {{ $slot }}

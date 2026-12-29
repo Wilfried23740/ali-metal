@@ -13,7 +13,7 @@ class SitemapController extends Controller
     public function sitemap(): Response
     {
         $products = Product::published()->where('is_demo', false)->ordered()->get();
-        $pages = ['home', 'about', 'services.index', ...($products->isEmpty() ? [] : ['products.index']), 'projects.index', 'contact'];
+        $pages = ['home', 'about', 'services.index', ...($products->isEmpty() ? [] : ['products.index']), 'projects.index', 'quote'];
 
         $urls = collect($pages)->map(fn (string $name) => ['loc' => route($name)])
             ->concat(Service::published()->ordered()->get()->map(fn (Service $s) => ['loc' => route('services.show', $s->slug), 'lastmod' => $s->updated_at->toAtomString()]))

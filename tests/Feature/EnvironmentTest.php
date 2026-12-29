@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Middleware\TrustHosts;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
@@ -13,7 +15,7 @@ class EnvironmentTest extends TestCase
 
     public function test_home_page_responds(): void
     {
-        $this->get('/')->assertOk()->assertSee('ALI METAL')->assertSee('lang="fr"', false);
+        $this->get('/')->assertOk()->assertSee('ALI METALU')->assertSee('lang="fr"', false);
     }
 
     public function test_tests_never_use_the_development_database(): void
@@ -30,6 +32,24 @@ class EnvironmentTest extends TestCase
             ->pluck('engine_name')->all();
 
         $this->assertSame(['InnoDB'], $engines);
+    }
+
+    public function test_only_the_site_domain_is_accepted(): void
+    {
+        config(['app.url' => 'https://exemple-site.test']);
+
+        // Le contrôle est inactif pendant les tests : on vérifie sa présence et le domaine attendu.
+        $this->assertTrue(app(Kernel::class)->hasMiddleware(TrustHosts::class));
+        [$pattern] = app(TrustHosts::class)->hosts();
+        $this->assertMatchesRegularExpression("{{$pattern}}i", 'www.exemple-site.test');
+        $this->assertDoesNotMatchRegularExpression("{{$pattern}}i", 'pirate.test');
+    }
+
+    public function test_badly_encoded_text_is_refused_without_a_server_error(): void
+    {
+        $this->get('/materiaux?q=%E8')->assertStatus(400);
+        $this->post('/demander-un-devis', ['description' => "Un portail de quatre m\xE8tres"])->assertStatus(400);
+        $this->get('/materiaux?q='.rawurlencode('è'))->assertOk();
     }
 
     public function test_pages_forbid_inline_and_external_scripts(): void

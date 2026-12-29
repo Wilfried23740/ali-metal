@@ -1,8 +1,6 @@
 # Origine des photos de démonstration
 
-Ces images ont été générées par intelligence artificielle et fournies par le responsable du projet le 28 décembre 2026. Aucune ne montre un ouvrage réalisé par ALI METAL : le site affiche donc toujours la mention « Illustration ».
-
-Elles seront remplacées par les photos réelles du client.
+Ces images ont été générées par intelligence artificielle et fournies par le responsable du projet le 28 décembre 2026. Aucune ne montre un ouvrage réalisé par ALI METALU. Elles seront remplacées par les photos réelles du client.
 
 | Fichier | Sujet |
 |---|---|
@@ -16,7 +14,7 @@ Elles seront remplacées par les photos réelles du client.
 
 # Origine des prix de démonstration
 
-Relevés le 29 décembre 2026. **Aucun n'est un tarif d'ALI METAL.** Tous sont à remplacer par le client.
+Relevés le 29 décembre 2026. **Aucun n'est un tarif d'ALI METALU.** Tous sont à remplacer par le client.
 
 | Article | Prix | Origine |
 |---|---|---|
@@ -27,3 +25,7 @@ Relevés le 29 décembre 2026. **Aucun n'est un tarif d'ALI METAL.** Tous sont �
 | Verre trempé, verre feuilleté | sur demande | Dépendent des dimensions |
 
 Les disponibilités affichées sont également fictives.
+
+# Photos provisoires du catalogue
+
+Le 29 décembre 2026, à la demande du responsable du projet, les 23 articles d'exemple ont reçu des photos prises sur des sites de quincailleries et de fabricants. Elles sont protégées par le droit d'auteur et **doivent être remplacées avant la mise en ligne**. Elles ne sont pas dans le dépôt : elles se trouvent dans `storage/app/public/products`, avec la liste des sources dans `storage/app/photos-provisoires.md`. `php artisan ali:remove-demo` les supprime avec les articles d'exemple.

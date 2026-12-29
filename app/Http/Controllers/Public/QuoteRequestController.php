@@ -20,7 +20,7 @@ class QuoteRequestController extends Controller
         $company = $settings->all();
         $services = Service::published()->ordered()->get(['id', 'name', 'slug']);
 
-        return view('public.contact', [
+        return view('public.quote', [
             'company' => $company,
             'whatsapp' => WhatsAppLink::for($company['whatsapp']),
             'services' => $services,
@@ -37,6 +37,6 @@ class QuoteRequestController extends Controller
             ? null
             : $submission->submit($request->safe()->except('attachment'), $request->file('attachment'))->reference;
 
-        return redirect()->route('contact')->withFragment('devis')->with('quote_sent', $reference ?? true);
+        return redirect()->route('quote')->withFragment('devis')->with('quote_sent', $reference ?? true);
     }
 }

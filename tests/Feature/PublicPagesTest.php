@@ -24,15 +24,42 @@ class PublicPagesTest extends TestCase
             $mock->shouldReceive('deleteAfterCommit');
         });
         $this->seed(DatabaseSeeder::class);
-        $urls = ['/', '/a-propos', '/prestations', '/realisations', '/realisations?categorie=ferronnerie', '/contact?prestation=ferronnerie', '/mentions-legales', '/materiaux', '/ma-liste'];
+        $urls = ['/', '/a-propos', '/prestations', '/realisations', '/realisations?categorie=ferronnerie', '/demander-un-devis?prestation=ferronnerie', '/mentions-legales', '/materiaux', '/ma-liste'];
         $urls = [...$urls, ...Service::pluck('slug')->map(fn ($s) => "/prestations/$s"), ...Project::pluck('slug')->map(fn ($s) => "/realisations/$s")];
 
         foreach ($urls as $url) {
             $response = $this->get($url)->assertOk();
+            $response->assertDontSee('Illustration');
             $this->assertSame(1, substr_count($response->getContent(), '<h1'), "Un seul titre principal attendu sur $url");
         }
 
-        $this->get('/')->assertSee('Illustration')->assertSee('Portail coulissant et portillon');
+        $this->get('/')->assertSee('Portail coulissant et portillon');
+    }
+
+    public function test_the_opening_plays_once_per_visit_and_only_over_a_photo(): void
+    {
+        $this->get('/')->assertDontSee('data-doors', false);
+        $this->flushSession();
+        app(SettingsRepository::class)->set(['hero_image' => 'site/accueil_1200x900']);
+
+        $this->get('/')->assertSee('data-doors', false);
+        $this->get('/')->assertDontSee('data-doors', false);
+    }
+
+    #[TestWith([1, 'Nos prestations'])]
+    #[TestWith([3, "Trois métiers, un\u{a0}seul interlocuteur"])]
+    public function test_the_trades_title_follows_the_number_of_services(int $count, string $title): void
+    {
+        Service::factory($count)->create();
+
+        $this->get('/')->assertSee($title)->assertSee('Voir la prestation');
+    }
+
+    public function test_the_mobile_contact_bar_stays_off_the_form_pages(): void
+    {
+        $this->get('/')->assertSee('data-action-bar', false);
+        $this->get('/demander-un-devis')->assertDontSee('data-action-bar', false);
+        $this->get('/ma-liste')->assertDontSee('data-action-bar', false);
     }
 
     #[TestWith(['/'])]
@@ -41,7 +68,7 @@ class PublicPagesTest extends TestCase
     #[TestWith(['/realisations'])]
     #[TestWith(['/materiaux'])]
     #[TestWith(['/ma-liste'])]
-    #[TestWith(['/contact'])]
+    #[TestWith(['/demander-un-devis'])]
     #[TestWith(['/mentions-legales'])]
     public function test_pages_work_with_an_empty_database(string $url): void
     {
@@ -87,7 +114,7 @@ class PublicPagesTest extends TestCase
         app(SettingsRepository::class)->set(['phone' => '+237 600 00 00 00', 'whatsapp' => '600000000', 'email' => 'contact@example.test']);
 
         $this->get('/')->assertSee('https://wa.me/237600000000', false)->assertSee('tel:+237600000000', false);
-        $this->get('/contact')->assertSee('mailto:contact@example.test', false);
+        $this->get('/demander-un-devis')->assertSee('mailto:contact@example.test', false);
     }
 
     public function test_administered_text_is_escaped(): void
@@ -98,6 +125,13 @@ class PublicPagesTest extends TestCase
             ->assertDontSee('<script>alert(1)', false)->assertDontSee('<img src=x', false)->assertDontSee('<b>x</b>', false);
     }
 
+    public function test_the_contact_page_is_merged_into_the_quote_page(): void
+    {
+        $this->get('/contact')->assertRedirect('/demander-un-devis')->assertStatus(301);
+        $this->get('/')->assertDontSee('>Contact</a>', false);
+        $this->get('/demander-un-devis')->assertSee('id="coordonnees"', false)->assertSee('Nos coordonnées');
+    }
+
     public function test_seo_tags_are_specific_and_demo_projects_are_excluded(): void
     {
         $service = Service::factory()->create(['seo_title' => 'Titre choisi', 'seo_description' => 'Description choisie']);
@@ -105,7 +139,7 @@ class PublicPagesTest extends TestCase
         ProjectImage::factory()->for($real)->create();
         $demo = Project::factory()->for($service)->create(['is_demo' => true]);
 
-        $this->get("/prestations/$service->slug")->assertSee('<title>Titre choisi | ALI METAL</title>', false)->assertSee('content="Description choisie"', false)
+        $this->get("/prestations/$service->slug")->assertSee('<title>Titre choisi | ALI METALU</title>', false)->assertSee('content="Description choisie"', false)
             ->assertSee('rel="canonical"', false)->assertSee('BreadcrumbList');
         $this->get("/realisations/$real->slug")->assertDontSee('noindex')->assertSee('og:image');
         $this->get("/realisations/$demo->slug")->assertSee('noindex');

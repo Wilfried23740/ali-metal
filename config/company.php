@@ -5,7 +5,7 @@
  * enregistrés. null = information inconnue, masquée sur le site. Ne jamais y inventer de coordonnée.
  */
 return [
-    'name' => 'ALI METAL',
+    'name' => 'ALI METALU',
     'logo' => null,
     'slogan' => "L'expertise du métal, la précision du savoir-faire.",
     'description' => "Conception, fabrication et installation d'ouvrages en aluminium, métal et verre, sur mesure, pour les particuliers et les professionnels.",

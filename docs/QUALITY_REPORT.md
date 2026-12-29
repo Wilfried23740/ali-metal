@@ -12,7 +12,7 @@ Contrôles du 29 décembre 2026, sur le poste de développement, avec Apache 2.4
 | Prestations dynamiques | Conforme | Création, ordre, masquage et suppression testés |
 | Portfolio fonctionnel | Conforme | Filtres, détail, visionneuse, clavier |
 | Ajout et remplacement d'images | Conforme | Testé jusqu'aux fichiers sur le disque |
-| Images de démonstration identifiables | Conforme | Badges publics et dans l'administration |
+| Images de démonstration identifiables | Conforme | Badges dans l'administration seulement (D-31, D-33) |
 | Formulaire de devis | Conforme | Données et fichiers invalides, robots, limitation |
 | Demandes enregistrées | Conforme | Du formulaire au tableau de bord |
 | Routes d'administration protégées | Conforme | Toutes les routes testées pour les visiteurs et les comptes ordinaires |
@@ -23,6 +23,8 @@ Contrôles du 29 décembre 2026, sur le poste de développement, avec Apache 2.4
 ## Accessibilité
 
 axe-core 4.14, règles WCAG 2.2 A et AA et bonnes pratiques : aucun défaut sur 25 pages, à 390 et 1280 pixels, ni avec le menu ouvert, un formulaire en erreur, une liste remplie ou la visionneuse ouverte. Un outil automatique ne détecte qu'une partie des problèmes : aucun essai n'a été fait avec un lecteur d'écran.
+
+Après la refonte des pages intérieures (D-30) : aucun défaut sur 11 pages publiques à 390 et 1366 pixels, liste remplie comprise, et aucun débordement à 360, 768, 1024 et 1440 pixels.
 
 Au clavier : lien d'évitement, contour de focus visible, fermeture par Échap avec retour du focus.
 
@@ -48,3 +50,15 @@ Au clavier : lien d'évitement, contour de focus visible, fermeture par Échap a
 - Ouverture réelle de WhatsApp avec le numéro de l'entreprise.
 - HTTPS et hébergement définitif.
 - Lecteur d'écran.
+
+## Contrôle complet après la refonte (29 décembre 2026)
+
+Sur une copie en mode production, avec la base de test.
+
+- 55 adresses publiques et 112 fichiers : aucun lien, fichier ou ancre cassé.
+- 14 pages d'administration à 390 et 1366 pixels : aucun débordement, aucun défaut axe, aucune erreur JavaScript.
+- Accès refusés : fichiers sensibles, administration sans compte ou avec un compte ordinaire, formulaire sans jeton, pièce jointe piégée, plus de cinq échecs de connexion.
+- Corrigé : un faux nom de domaine (`Host`) était repris dans les liens, y compris ceux du mot de passe oublié. Seuls `APP_URL` et ses sous-domaines sont acceptés.
+- Corrigé : un texte mal encodé provoquait une erreur 500 (recherche, formulaire). Il reçoit une erreur 400.
+- Ajouté : HTTPS imposé par le navigateur pendant 180 jours après une visite en HTTPS (`Strict-Transport-Security`, production seulement).
+- Affichage principal entre 0,5 et 2,1 secondes, aucun décalage visible, de 192 à 614 Ko par page.

@@ -20,6 +20,10 @@ class SecurityHeaders
             'Permissions-Policy' => 'camera=(), geolocation=(), microphone=()',
         ]);
 
+        if ($request->secure() && app()->isProduction()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=15552000');
+        }
+
         // Le serveur de développement de Vite et la page d'erreur détaillée utilisent des scripts en ligne.
         if (! Vite::isRunningHot() && ! ($response->isServerError() && config('app.debug'))) {
             $response->headers->set('Content-Security-Policy', $this->policy());

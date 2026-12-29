@@ -1,14 +1,14 @@
 <x-layouts.admin title="Tableau de bord">
     @if ($missing)
-        <div class="mb-4 bg-glass p-4 text-glass-dark">Informations absentes du site : <strong>{{ implode(', ', $missing) }}</strong>. <a href="{{ route('admin.settings.edit') }}" class="font-bold underline">Les compléter</a></div>
+        <div class="mb-4 bg-sand p-4 text-sand-dark">Informations absentes du site : <strong>{{ implode(', ', $missing) }}</strong>. <a href="{{ route('admin.settings.edit') }}" class="font-bold underline">Les compléter</a></div>
     @endif
     @if ($hasDemo)
-        <div class="mb-4 bg-glass p-4 text-glass-dark">Le site contient encore des contenus d'exemple. <a href="{{ route('admin.settings.edit') }}#exemples" class="font-bold underline">Les gérer</a></div>
+        <div class="mb-4 bg-sand p-4 text-sand-dark">Le site contient encore des contenus d'exemple. <a href="{{ route('admin.settings.edit') }}#exemples" class="font-bold underline">Les gérer</a></div>
     @endif
 
     <ul class="grid grid-cols-2 gap-3 lg:grid-cols-5">
         @foreach ($stats as $label => [$value, $url])
-            <li><a href="{{ $url }}" @class(['flex h-full flex-col justify-between gap-2 border p-4 hover:border-coal', 'border-copper bg-white' => $loop->first && $value, 'border-line bg-white' => ! ($loop->first && $value)])>
+            <li><a href="{{ $url }}" @class(['flex h-full flex-col justify-between gap-2 border p-4 hover:border-coal', 'border-brand bg-white' => $loop->first && $value, 'border-line bg-white' => ! ($loop->first && $value)])>
                 <span class="font-semibold text-steel-dark">{{ $label }}</span><span class="text-3xl font-extrabold tabular-nums">{{ $value }}</span>
             </a></li>
         @endforeach

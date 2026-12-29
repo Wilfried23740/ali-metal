@@ -1,5 +1,5 @@
 @php
-    $colors = ['bg-ink' => 'Noir #101113', 'bg-coal' => 'Anthracite #17191C', 'bg-steel' => 'Gris métallique #777D84', 'bg-paper' => 'Blanc cassé #F7F7F5', 'bg-alu' => 'Aluminium #E6E9EB', 'bg-glass' => 'Verre #DCE9EF', 'bg-glass-dark' => 'Verre foncé #2B586B', 'bg-copper' => 'Cuivre #D97736', 'bg-copper-dark' => 'Cuivre foncé #97460F'];
+    $colors = ['bg-ink' => 'Noir #1C1411', 'bg-coal' => 'Brun noir #211916', 'bg-steel' => 'Gris chaud #7F7771', 'bg-paper' => 'Blanc cassé #F8F6F3', 'bg-alu' => 'Gris clair #ECE7E2', 'bg-sand' => 'Sable #EBDFD5', 'bg-sand-dark' => 'Sable foncé #5A3D2E', 'bg-brand' => 'Brun du logo #7E5742', 'bg-brand-dark' => 'Brun foncé #6E4C3A'];
 @endphp
 
 <x-layouts.public title="Planche de style" noindex>

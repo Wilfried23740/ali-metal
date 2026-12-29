@@ -19,7 +19,7 @@ class SettingsTest extends TestCase
         foreach (['phone', 'whatsapp', 'email', 'address'] as $key) {
             $this->assertNull($settings->get($key));
         }
-        $this->assertSame('ALI METAL', $settings->get('name'));
+        $this->assertSame('ALI METALU', $settings->get('name'));
     }
 
     public function test_values_are_saved_cached_and_refreshed(): void

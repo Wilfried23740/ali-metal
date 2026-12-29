@@ -6,23 +6,22 @@
         'materiaux' => $shop ? 'Matériaux' : null,
         'realisations' => 'Réalisations',
         'a-propos' => 'À propos',
-        'contact' => 'Contact',
     ]);
 @endphp
 
 <header x-data="{ open: false }" @keydown.escape.window="if (open) { open = false; $refs.toggle.focus() }" {{ $attributes }} class="sticky top-0 z-40 border-b border-line bg-white text-coal">
-    <div class="shell flex min-h-18 items-center justify-between gap-6">
-        <a href="{{ url('/') }}" class="py-3" aria-label="{{ $name }}, accueil"><x-ui.logo :$name :image="$logo"/></a>
+    <div class="shell flex min-h-20 items-center justify-between gap-6">
+        <a href="{{ url('/') }}" class="shrink-0 py-2" aria-label="{{ $name }}, accueil"><x-ui.logo :$name :image="$logo" class="h-16 lg:h-18"/></a>
 
         <nav aria-label="Navigation principale" class="hidden items-center gap-5 lg:flex xl:gap-8">
             @foreach ($links as $path => $label)
                 <a href="{{ url($path) }}" @if (request()->is($path, "$path/*")) aria-current="page" @endif
-                   class="border-b-2 border-transparent py-2 font-semibold transition-colors hover:border-steel aria-[current=page]:border-copper">{{ $label }}</a>
+                   class="border-b-2 border-transparent py-2.5 font-semibold transition-colors hover:border-steel aria-[current=page]:border-brand">{{ $label }}</a>
             @endforeach
             @if ($shop)
-                <a href="{{ route('list.show') }}" @if (request()->routeIs('list.show')) aria-current="page" @endif class="whitespace-nowrap border-b-2 border-transparent py-2 font-semibold transition-colors hover:border-steel aria-[current=page]:border-copper">Ma liste ({{ $listCount }})</a>
+                <a href="{{ route('list.show') }}" @if (request()->routeIs('list.show')) aria-current="page" @endif class="whitespace-nowrap border-b-2 border-transparent py-2.5 font-semibold transition-colors hover:border-steel aria-[current=page]:border-brand">Ma liste ({{ $listCount }})</a>
             @endif
-            <x-ui.button :href="url('contact')" size="sm" class="whitespace-nowrap">Demander un devis</x-ui.button>
+            <x-ui.button :href="route('quote')" size="sm" class="whitespace-nowrap">Demander un devis</x-ui.button>
         </nav>
 
         <div class="flex items-center gap-3 lg:hidden">
@@ -40,16 +39,16 @@
         </div>
     </div>
 
-    <nav id="menu-mobile" x-show="open" x-cloak x-transition.opacity.duration.150ms aria-label="Navigation mobile" class="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line lg:hidden">
+    <nav id="menu-mobile" x-show="open" x-cloak x-transition.opacity.duration.150ms aria-label="Navigation mobile" class="h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line lg:hidden">
         <div class="shell pb-6">
             @foreach ($links as $path => $label)
                 <a href="{{ url($path) }}" @if (request()->is($path, "$path/*")) aria-current="page" @endif
-                   class="flex min-h-14 items-center border-b border-line text-xl font-bold aria-[current=page]:text-copper-dark">{{ $label }}</a>
+                   class="flex min-h-14 items-center border-b border-line text-xl font-bold aria-[current=page]:text-brand-dark">{{ $label }}</a>
             @endforeach
             @if ($shop)
                 <a href="{{ route('list.show') }}" class="flex min-h-14 items-center border-b border-line text-xl font-bold">Ma liste ({{ $listCount }})</a>
             @endif
-            <x-ui.button :href="url('contact')" class="mt-6 w-full">Demander un devis</x-ui.button>
+            <x-ui.button :href="route('quote')" class="mt-6 w-full">Demander un devis</x-ui.button>
         </div>
     </nav>
 </header>

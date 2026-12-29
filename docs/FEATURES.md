@@ -4,13 +4,15 @@ Une case est cochée seulement lorsque la fonctionnalité est développée **et*
 
 ## Site public
 
-- [x] Accueil : hero, présentation, prestations, réalisations, arguments, processus, appel à l'action
+- [x] Accueil : photo d'ouverture, orientation ouvrage ou matériaux, métiers, plan animé, réalisations, boutique, arguments, étapes, appel à l'action
+- [x] Ouverture animée aux portes du logo, une fois par visite, à passer d'un geste
+- [x] Barre de contact fixe sur mobile, absente des pages de formulaire
 - [x] À propos
 - [x] Slogan, description, photo d'accueil et présentation modifiables dans l'administration
 - [x] Liste et détail des prestations
 - [x] Portfolio filtrable par catégorie
 - [x] Détail d'une réalisation : galerie, visionneuse, réalisations similaires
-- [x] Contact et formulaire de devis avec pièce jointe
+- [x] Demande de devis avec pièce jointe et coordonnées, sur une seule page
 - [x] Mentions légales
 - [x] Bouton WhatsApp flottant, masqué tant qu'aucun numéro n'est configuré
 - [x] Menu mobile
@@ -21,7 +23,7 @@ Une case est cochée seulement lorsque la fonctionnalité est développée **et*
 - [x] Catalogue par famille, recherche, prix, unité, disponibilité
 - [x] Fiche article, reliée aux prestations
 - [x] « Ma liste » : quantités, total indicatif, envoi par formulaire ou WhatsApp
-- [x] Articles et prix d'exemple signalés, exclus des moteurs de recherche
+- [x] Articles et prix d'exemple signalés dans l'administration, exclus des moteurs de recherche
 - [x] Administration des familles et des articles, modification rapide des prix
 
 ## Administration
@@ -40,7 +42,6 @@ Une case est cochée seulement lorsque la fonctionnalité est développée **et*
 
 - [x] Indicateur sur les images et les réalisations
 - [x] Badge « Image de démonstration » dans l'administration
-- [x] Mention « Illustration » sur le site public
 - [x] Indicateur retiré lorsqu'une photo réelle remplace l'image
 - [x] Commande de suppression des contenus de démonstration
 

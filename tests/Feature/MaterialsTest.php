@@ -53,12 +53,12 @@ class MaterialsTest extends TestCase
         $this->get('/sitemap.xml')->assertSee("/materiaux/$lock->slug")->assertDontSee($draft->slug);
     }
 
-    public function test_demo_products_are_labelled_and_not_indexed(): void
+    public function test_demo_products_are_not_labelled_nor_indexed(): void
     {
         $product = Product::factory()->create(['is_demo' => true]);
 
-        $this->get('/materiaux')->assertSee("Catalogue d'exemple", false)->assertSee('noindex', false);
-        $this->get("/materiaux/$product->slug")->assertSee('Exemple')->assertSee('noindex', false)->assertDontSee('schema.org/Offer', false)->assertDontSee('"Product"', false);
+        $this->get('/materiaux')->assertDontSee("Catalogue d'exemple", false)->assertDontSee('Exemple')->assertSee('noindex', false);
+        $this->get("/materiaux/$product->slug")->assertDontSee('Exemple')->assertSee('noindex', false)->assertDontSee('schema.org/Offer', false)->assertDontSee('"Product"', false);
         $this->get('/sitemap.xml')->assertDontSee('/materiaux');
     }
 

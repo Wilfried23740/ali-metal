@@ -10,9 +10,10 @@
         },
         match ($variant) {
             'dark' => 'bg-coal text-paper hover:bg-coal-soft active:bg-ink',
+            'light' => 'bg-white text-coal hover:bg-sand active:bg-white',
             'outline' => 'border border-current hover:bg-current/10 active:bg-current/20',
             'danger' => 'bg-danger text-white hover:bg-danger/90 active:bg-danger/80',
-            default => 'bg-copper text-ink hover:bg-copper-light active:bg-copper',
+            default => 'bg-brand text-white hover:bg-brand-dark active:bg-brand',
         },
     ];
 @endphp

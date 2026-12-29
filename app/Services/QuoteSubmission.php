@@ -25,7 +25,7 @@ class QuoteSubmission
         if ($attachment) {
             // Nom aléatoire et extension déduite du contenu : le nom d'origine sert seulement à l'affichage.
             $quote->attachment_path = $attachment->store('quotes', 'local');
-            $quote->attachment_name = Str::limit(basename($attachment->getClientOriginalName()), 180, '');
+            $quote->attachment_name = Str::limit(basename(mb_scrub($attachment->getClientOriginalName(), 'UTF-8')), 180, '');
             $quote->attachment_mime = $attachment->getMimeType();
             $quote->attachment_size = $attachment->getSize();
         }

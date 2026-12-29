@@ -196,7 +196,7 @@ class AdminContentTest extends TestCase
 
     public function test_settings_change_the_public_site(): void
     {
-        $data = ['name' => 'ALI METAL', 'slogan' => 'Un autre slogan', 'phone' => '+237 600 00 00 00', 'whatsapp' => '600000000', 'facebook' => 'https://facebook.com/exemple', 'legal_notice' => 'Texte légal'];
+        $data = ['name' => 'ALI METALU', 'slogan' => 'Un autre slogan', 'phone' => '+237 600 00 00 00', 'whatsapp' => '600000000', 'facebook' => 'https://facebook.com/exemple', 'legal_notice' => 'Texte légal'];
 
         $this->put('/admin/parametres', ['whatsapp' => '12', 'facebook' => 'javascript:alert(1)'] + $data)->assertSessionHasErrors(['whatsapp', 'facebook']);
         $this->put('/admin/parametres', $data + ['hero_file' => $this->photo('hero.jpg', 1300), 'logo_file' => $this->photo('logo.png', 200)])->assertSessionHasNoErrors();

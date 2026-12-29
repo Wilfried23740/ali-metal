@@ -68,7 +68,7 @@ routes/
 | `/realisations`, `/realisations/{slug}` | Portfolio et détail ; filtre `?categorie={slug}` |
 | `/materiaux`, `/materiaux/{slug}` | Catalogue et détail ; filtres `?famille={slug}` et `?q=` |
 | `/ma-liste` | Articles choisis, total indicatif et envoi |
-| `/contact` | Coordonnées et formulaire de devis |
+| `/demander-un-devis` | Formulaire de devis et coordonnées (`/contact` y redirige) |
 | `/mentions-legales` | Mentions légales |
 | `/sitemap.xml`, `/robots.txt` | Référencement |
 | `/admin/connexion` | Connexion |
@@ -121,17 +121,19 @@ Titre et description par page (le repère `:lieu` y est remplacé par la ville d
 
 ## Direction artistique
 
-| Rôle | Couleur |
-|---|---|
-| Fond sombre | `#101113` |
-| Anthracite | `#17191C` |
-| Gris métallique | `#777D84` |
-| Fond clair | `#F7F7F5` |
-| Aluminium : ouverture, fond des dessins et des produits | `#E6E9EB` |
-| Verre : bandeaux et informations | `#DCE9EF`, texte `#2B586B` |
-| Accent cuivre | `#D97736` |
+| Rôle | Jeton | Couleur |
+|---|---|---|
+| Fond sombre, pied de page | `ink` | `#1C1411` |
+| Brun noir | `coal` | `#211916` |
+| Gris chaud | `steel` | `#7F7771` |
+| Fond clair | `paper` | `#F8F6F3` |
+| Gris clair : ouverture, fond des dessins et des produits | `alu` | `#ECE7E2` |
+| Sable : bandeaux et informations | `sand` | `#EBDFD5`, texte `#5A3D2E` |
+| Brun du logo : boutons, texte blanc | `brand` | `#7E5742` |
+| Brun foncé : liens, survol des boutons | `brand-dark` | `#6E4C3A` |
+| Brun clair : accents sur fond sombre | `brand-light` | `#D2B09C` |
 
-Police : Manrope. Les pages sont claires ; le pied de page est sombre. L'accueil s'ouvre sur une photo d'ouvrage. Le cuivre sert aux actions et aux repères, pas aux grandes surfaces. Le blanc sur `#D97736` manque de contraste pour du texte courant : les boutons cuivre auront un texte anthracite. Sur fond clair, le texte cuivre utilise `#97460F`. `ContrastTest` vérifie les couples de couleurs au niveau AA.
+Police : Manrope. Les pages sont claires ; le pied de page est sombre. L'accueil s'ouvre sur une photo d'ouvrage. Le brun sert aux actions et aux repères, pas aux grandes surfaces. `ContrastTest` vérifie les couples de couleurs au niveau AA.
 
 Signature visuelle : angles francs, coin coupé en biais sur les photos de réalisations, dessins d'élévation cotés lorsqu'une photo manque.
 

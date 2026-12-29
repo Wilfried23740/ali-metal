@@ -58,7 +58,11 @@
             <button type="button" @click="open = false" class="min-h-11 shrink-0 px-2 font-bold">Fermer</button>
         </div>
     @endif
-    {{-- Sur petit écran, il recouvrirait le formulaire ; ces pages proposent déjà WhatsApp. --}}
-    <x-public.whatsapp-button :href="$whatsapp" :class="request()->routeIs('contact', 'list.show') ? 'max-lg:hidden' : ''"/>
+    @if ($whatsapp)<nav aria-label="WhatsApp" class="max-lg:hidden"><x-public.whatsapp-button :href="$whatsapp"/></nav>@endif
+    {{-- Elle recouvrirait les formulaires ; ces pages proposent déjà le devis et WhatsApp. --}}
+    @unless (request()->routeIs('quote', 'list.show'))
+        <div class="h-17 bg-ink lg:hidden"></div>
+        <x-public.action-bar :$whatsapp/>
+    @endunless
 </body>
 </html>

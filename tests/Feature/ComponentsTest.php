@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Support\Picture;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
@@ -30,12 +29,6 @@ class ComponentsTest extends TestCase
     public function test_footer_hides_missing_contact_details(): void
     {
         $this->blade('<x-public.footer/>')->assertDontSee('Nous trouver')->assertDontSee('tel:')->assertDontSee('mailto:');
-    }
-
-    public function test_demo_images_are_labelled_for_visitors(): void
-    {
-        $this->blade('<x-public.media :picture="$p" demo/>', ['p' => Picture::from('a_1200x900')])->assertSee('Illustration');
-        $this->blade('<x-public.media :picture="$p"/>', ['p' => Picture::from('a_1200x900')])->assertDontSee('Illustration');
     }
 
     public function test_field_links_its_error_and_escapes_values(): void

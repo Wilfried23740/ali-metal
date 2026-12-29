@@ -35,7 +35,7 @@
         </x-admin.panel>
     </x-admin.form>
     @if ($hasDemo)
-        <x-admin.panel id="exemples" title="Contenus d'exemple" hint="Retire les réalisations, articles et images marqués comme exemples. Vos contenus réels sont conservés." class="mt-10 max-w-4xl scroll-mt-6">
+        <x-admin.panel id="exemples" title="Contenus d'exemple" hint="Retire les réalisations, articles et images marqués comme exemples. Vos contenus réels sont conservés. L'animation « Du plan à l'ouvrage » de l'accueil garde son image d'illustration." class="mt-10 max-w-4xl scroll-mt-6">
             <x-admin.delete :action="route('admin.settings.remove-demo')" title="Supprimer tous les exemples ?" label="Supprimer les exemples">Les articles et réalisations encore marqués « Exemple » disparaîtront, même si vous les avez modifiés.</x-admin.delete>
         </x-admin.panel>
     @endif

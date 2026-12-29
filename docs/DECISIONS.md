@@ -34,11 +34,13 @@ Voir `DATABASE_SCHEMA.md`.
 
 ## D-08. Démonstration signalée aussi au public
 
+Pour les images, remplacée par D-31.
+
 Un badge limité à l'administration laisserait croire aux visiteurs que les illustrations sont de vrais chantiers. Le site public affiche donc la mention « Illustration ». Les réalisations de démonstration ne sont pas indexées, et ne sont installées en production que sur demande explicite : `php artisan db:seed --class=DemoSeeder`. Elles se retirent avec `php artisan ali:remove-demo`.
 
 ## D-09. Images réencodées en WebP
 
-Le réencodage protège contre les fichiers piégés, allège les pages et retire les métadonnées. L'original n'est pas conservé : ALI METAL doit garder ses photos sources.
+Le réencodage protège contre les fichiers piégés, allège les pages et retire les métadonnées. L'original n'est pas conservé : ALI METALU doit garder ses photos sources.
 
 ## D-10. Coordonnées absentes plutôt que fictives
 
@@ -50,7 +52,7 @@ L'hébergeur n'est pas choisi. L'application n'exige donc ni file d'attente, ni 
 
 ## D-12. Données personnelles limitées
 
-Le formulaire de devis ne collecte que les champs demandés, et l'adresse IP n'est pas enregistrée avec la demande. Une phrase indiquera l'usage des données. La durée de conservation et les obligations légales au Cameroun sont à confirmer par ALI METAL avant la mise en ligne.
+Le formulaire de devis ne collecte que les champs demandés, et l'adresse IP n'est pas enregistrée avec la demande. Une phrase indiquera l'usage des données. La durée de conservation et les obligations légales au Cameroun sont à confirmer par ALI METALU avant la mise en ligne.
 
 ## D-13. InnoDB imposé
 
@@ -68,9 +70,9 @@ Aucun traitement différé n'est prévu. La table des tâches de Laravel a été
 
 Une prestation ou une réalisation sans photo affiche un dessin technique d'ouvrage. Il reste élégant, ne dépend d'aucun service externe et ne peut pas passer pour un vrai chantier.
 
-## D-17. Logo provisoire
+## D-17. Logo de l'entreprise
 
-Le symbole cuivre qui accompagne le nom est provisoire. Le logo de l'entreprise, envoyé dans les paramètres, le remplacera.
+Reçu le 29 décembre 2026, il remplace le symbole provisoire. L'original est dans `resources/brand/logo-original.png`. Le site affiche `public/images/logo.webp` (fond transparent) et `logo-light.webp` (tracé clair, fonds sombres), sans la ligne d'activité, illisible à cette taille. L'icône d'onglet en est une version simplifiée. Un logo envoyé dans les paramètres les remplace sur les pages publiques.
 
 ## D-18. Charte éclaircie
 
@@ -82,7 +84,7 @@ Le client pourrait vendre plus tard des matériaux. Rien n'est développé : la 
 
 ## D-20. Photos de démonstration
 
-Elles sont dans `database/demo/images` et leur origine est notée dans `database/demo/CREDITS.md`. Ce sont des images générées par IA, fournies par le responsable du projet. Elles peuvent être mises en ligne provisoirement, avec la mention « Illustration », jusqu'à l'arrivée des photos réelles.
+Elles sont dans `database/demo/images` et leur origine est notée dans `database/demo/CREDITS.md`. Ce sont des images générées par IA, fournies par le responsable du projet. Elles peuvent être mises en ligne provisoirement jusqu'à l'arrivée des photos réelles.
 
 ## D-21. Ouverture en image plein écran
 
@@ -98,7 +100,7 @@ Hors production, `robots.txt` interdit toute exploration. Les réalisations de d
 
 ## D-24. Bouton WhatsApp
 
-Il apparaît seulement lorsqu'un numéro valide est enregistré. Sur la page Contact, il est masqué sur mobile et tablette, car il recouvrirait les champs du formulaire ; le numéro y figure déjà dans les coordonnées.
+Il apparaît seulement lorsqu'un numéro valide est enregistré. Sur la page de demande de devis, il est masqué sur mobile et tablette, car il recouvrirait les champs du formulaire ; le numéro y figure déjà dans les coordonnées.
 
 ## D-25. Catalogue de matériaux sans vente en ligne
 
@@ -111,3 +113,37 @@ Le responsable du projet a demandé des articles et des prix de démonstration e
 ## D-27. Accès à l'administration
 
 Cinq échecs de connexion bloquent un email pendant cinq minutes depuis une même adresse IP. Mot de passe de 12 caractères minimum, avec majuscule, minuscule et chiffre. « Mot de passe oublié » apparaît seulement si une messagerie est configurée ; sinon, `php artisan ali:create-admin` change le mot de passe.
+
+## D-28. Palette et nom définitifs
+
+Le 29 décembre 2026, après réception du logo, le responsable du projet a validé le remplacement de l'orange cuivre et du bleu verre (D-18) par des bruns tirés du logo, et l'orthographe « ALI METALU ». Le logo porte « ALI-METALU », avec un trait d'union. Les noms techniques (dépôt, bases `ali_metal`, commandes `ali:`) ne changent pas.
+
+## D-29. Accueil animé
+
+Le responsable du projet trouvait le site trop fade et a validé une nouvelle page d'accueil sur aperçu, puis des titres plus petits (56 px pour le slogan, 40 px pour les sections sur ordinateur).
+
+- Aucune bibliothèque ajoutée : styles dans `resources/css/home.css`, script dans `resources/js/motion.js`. Sans JavaScript ou avec les animations réduites, le contenu reste visible.
+- L'ouverture dure 1,5 seconde, en CSS, une fois par session (`intro_seen`), et seulement si une photo d'accueil existe.
+- « Du plan à l'ouvrage » superpose un dessin (`gate-plan`) à `public/images/plan-portail.webp`. Cette image d'illustration ne vient pas de la base : `ali:remove-demo` ne la retire pas. La remplacer impose de refaire le tracé.
+- L'accueil montre cinq réalisations. La sixième illustre la section des arguments.
+
+## D-30. Pages intérieures
+
+Le 29 décembre 2026, le responsable du projet a demandé d'aligner les autres pages publiques sur le nouvel accueil.
+
+- `page-header` : bandeau sombre commun. Une photo ou un dessin occupe la droite ; sinon, le motif de ferronnerie du logo (`ironwork`), ou une fenêtre coulissante et son profilé (`window-profile`) sur les pages de matériaux, car la boutique ne vend pas de fer forgé.
+- Prestations : une rangée par métier, photo en alternance à gauche et à droite. Réalisations : grille de tuiles (`project-tile`), avec une grande photo par groupe de six.
+- Chaque page se termine par un appel au devis, sauf la demande de devis, « Ma liste » et mentions légales.
+- `project-card`, `service-card` et `services-grid` sont supprimés, remplacés par `project-tile`, `project-row` et `service-panels`.
+
+## D-31. Mention « Illustration » retirée du site public
+
+Le 29 décembre 2026, le responsable du projet a demandé de retirer cette mention des images générées par IA, qui seront remplacées par de vraies photos. `is_demo` reste en base : l'administration signale toujours ces images, les réalisations d'exemple ne sont pas indexées et `ali:remove-demo` les retire. Les mentions légales indiquent que certaines images sont des illustrations. La mention « Exemple » du catalogue reste, car les prix sont fictifs.
+
+## D-32. Une seule page pour le devis et les coordonnées
+
+Le 29 décembre 2026, le responsable du projet a demandé de retirer « Contact » : le lien menait à la même page que « Demander un devis ». La page s'appelle désormais « Demander un devis », à l'adresse `/demander-un-devis`, et garde les coordonnées. `/contact` y redirige.
+
+## D-33. Mention « Exemple » retirée du catalogue public
+
+Le 29 décembre 2026, le responsable du projet a demandé un catalogue sans bandeau ni étiquette d'exemple. Remplace D-26 et D-31 sur ce point. Une phrase indique que les prix sont à confirmer en boutique. Les articles restent `is_demo` : signalés dans l'administration, non indexés et retirés par `ali:remove-demo`. Les prix fictifs et les photos provisoires doivent être remplacés avant la mise en ligne.

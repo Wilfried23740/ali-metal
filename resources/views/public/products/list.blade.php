@@ -1,7 +1,7 @@
 @php($items = $list->items())
 
 <x-layouts.public title="Ma liste" noindex>
-    <x-public.page-header title="Ma liste">Vérifiez vos quantités, puis envoyez la liste à la boutique. Nous vous confirmons le prix et la disponibilité.</x-public.page-header>
+    <x-public.page-header title="Ma liste" motif="aluminium">Vérifiez vos quantités, puis envoyez la liste à la boutique. Nous vous confirmons le prix et la disponibilité.</x-public.page-header>
 
     <div class="shell py-10 md:py-16">
         @if (session('quote_sent'))
@@ -11,8 +11,13 @@
             </x-ui.alert>
             <x-ui.button :href="route('products.index')" variant="outline" class="mt-6">Revenir aux matériaux</x-ui.button>
         @elseif ($items->isEmpty())
-            <p class="text-lg">Votre liste est vide. Ajoutez des articles depuis le catalogue.</p>
-            <x-ui.button :href="route('products.index')" class="mt-6">Voir les matériaux</x-ui.button>
+            <h2 class="text-2xl font-extrabold">Votre liste est vide</h2>
+            <ol class="mt-6 grid gap-6 md:grid-cols-3 md:gap-8">
+                @foreach (['Choisissez vos articles' => 'Parcourez le catalogue et indiquez vos quantités.', 'Envoyez votre liste' => 'Nous vérifions les prix et la disponibilité, puis nous vous rappelons.', 'Passez en boutique' => 'Vous réglez et récupérez vos articles sur place.'] as $title => $text)
+                    <li class="border-t-2 border-brand pt-4"><strong class="text-lg font-extrabold">{{ $title }}</strong><p class="mt-1 leading-relaxed text-steel-dark">{{ $text }}</p></li>
+                @endforeach
+            </ol>
+            <x-ui.button :href="route('products.index')" class="mt-8">Voir les matériaux</x-ui.button>
         @else
             <div class="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
                 <section aria-labelledby="articles">
@@ -25,7 +30,6 @@
                                 <div class="col-span-2 sm:col-span-1">
                                     <a href="{{ route('products.show', $product->slug) }}" class="text-lg font-extrabold hover:underline">{{ $product->name }}</a>
                                     <x-public.price :$product class="mt-1"/>
-                                    @if ($product->is_demo)<x-ui.badge tone="demo" class="mt-2">Exemple</x-ui.badge>@endif
                                 </div>
                                 <div>
                                     <label class="block text-sm text-steel-dark" for="q-{{ $product->id }}">Quantité ({{ $product->unit->label() }})</label>
@@ -47,8 +51,8 @@
                         <p class="text-right text-2xl font-extrabold">{{ $list->total() ? \App\Support\Money::format($list->total()) : 'À confirmer' }}</p>
                     </div>
                     @if ($list->isPartial())<p class="mt-2 text-right text-steel-dark">Certains prix restent à préciser : le montant final sera différent.</p>@endif
-                    <x-public.price-notice :demo="$items->contains(fn ($item) => $item['product']->is_demo)" class="mt-6"/>
-                    <p class="mt-4"><a href="{{ route('products.index') }}" class="inline-flex min-h-11 items-center font-bold text-copper-dark underline">Ajouter d'autres articles</a></p>
+                    <x-public.price-notice class="mt-6"/>
+                    <p class="mt-4"><a href="{{ route('products.index') }}" class="inline-flex min-h-11 items-center font-bold text-brand-dark underline">Ajouter d'autres articles</a></p>
                 </section>
 
                 <section id="envoyer" class="scroll-mt-24 self-start border border-line bg-white p-5 md:p-8">

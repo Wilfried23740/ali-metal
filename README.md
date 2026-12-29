@@ -1,6 +1,6 @@
-# ALI METAL
+# ALI METALU
 
-Site vitrine, portfolio, catalogue de matériaux et administration d'ALI METAL, réalisés avec Laravel 13.
+Site vitrine, portfolio, catalogue de matériaux et administration d'ALI METALU, réalisés avec Laravel 13.
 
 ## Prérequis
 

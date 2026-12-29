@@ -24,8 +24,9 @@ Route::post('/ma-liste', [MaterialListController::class, 'send'])->middleware('t
 Route::patch('/ma-liste', [MaterialListController::class, 'update'])->name('list.update');
 Route::post('/ma-liste/{slug}', [MaterialListController::class, 'add'])->name('list.add');
 Route::delete('/ma-liste/{slug}', [MaterialListController::class, 'remove'])->name('list.remove');
-Route::get('/contact', [QuoteRequestController::class, 'create'])->name('contact');
-Route::post('/contact', [QuoteRequestController::class, 'store'])->middleware('throttle:quotes')->name('contact.store');
+Route::get('/demander-un-devis', [QuoteRequestController::class, 'create'])->name('quote');
+Route::post('/demander-un-devis', [QuoteRequestController::class, 'store'])->middleware('throttle:quotes')->name('quote.store');
+Route::permanentRedirect('/contact', '/demander-un-devis');
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots']);
 

@@ -1,10 +1,10 @@
-# ALI METAL : règles de développement
+# ALI METALU : règles de développement
 
 À lire avant toute intervention, puis consulter `docs/` : `DECISIONS.md` pour les choix, `DEVELOPMENT_ROADMAP.md` pour l'avancement, `FEATURES.md` pour l'existant.
 
 ## Contexte
 
-Site vitrine, portfolio, demande de devis, catalogue de matériaux et administration pour ALI METAL, entreprise de métallerie, menuiserie aluminium et métallique, vitrerie et ferronnerie basée à Yaoundé, active dans tout le Cameroun. L'administrateur n'est pas développeur. Tout le texte visible est en français.
+Site vitrine, portfolio, demande de devis, catalogue de matériaux et administration pour ALI METALU, entreprise de métallerie, menuiserie aluminium et métallique, vitrerie et ferronnerie basée à Yaoundé, active dans tout le Cameroun. L'administrateur n'est pas développeur. Tout le texte visible est en français.
 
 ## Stack
 
@@ -25,7 +25,7 @@ Composer est fixé à la plateforme PHP 8.3 : ne pas utiliser de syntaxe propre 
 
 - Ne jamais inventer de coordonnées, chiffres, ancienneté, certifications ou clients.
 - Une coordonnée vide est masquée sur le site public.
-- Une image ou une réalisation de démonstration porte `is_demo` et reste signalée dans l'administration **et** sur le site public.
+- Une image ou une réalisation de démonstration porte `is_demo` et reste signalée dans l'administration. Aucune mention sur le site public, à la demande du responsable (D-31, D-33) : à remplacer avant la mise en ligne.
 
 ## Sécurité
 
@@ -38,7 +38,7 @@ Composer est fixé à la plateforme PHP 8.3 : ne pas utiliser de syntaxe propre 
 
 ## Direction artistique
 
-Haut de gamme, sobre, mobile d'abord. Noir `#101113`, anthracite `#17191C`, gris `#777D84`, blanc cassé `#F7F7F5`, aluminium `#E6E9EB`, verre `#DCE9EF` / `#2B586B`, cuivre `#D97736`. Pages claires, pied de page sombre, photos d'abord et dessins en secours. Coin coupé réservé aux réalisations. Police Manrope. Texte anthracite sur les boutons cuivre. Animations discrètes, respect de `prefers-reduced-motion`.
+Haut de gamme, sobre, mobile d'abord. Palette tirée du logo : noir brun `#1C1411` / `#211916`, gris chaud `#7F7771`, blanc cassé `#F8F6F3`, gris clair `#ECE7E2`, sable `#EBDFD5` / `#5A3D2E`, brun `#7E5742` (foncé `#6E4C3A`, clair `#D2B09C` sur fond sombre). Pages claires, pied de page sombre, photos d'abord et dessins en secours. Coin coupé réservé aux réalisations. Police Manrope. Texte blanc sur les boutons bruns. Animations de l'accueil dans `resources/css/home.css` et `resources/js/motion.js`, sans bibliothèque, avec respect de `prefers-reduced-motion`.
 
 ## État actuel
 

@@ -36,5 +36,5 @@
             <path d="M115 165l55-55M225 165l55-55M125 190l50-50M235 190l50-50" stroke-width="1"/>
             <path d="M196 140v24M204 140v24" stroke-width="3"/>
     @endswitch
-    <g class="text-copper" stroke-width="1.5"><path d="M{{ $x1 }} 274H{{ $x2 }}M{{ $x1 }} 267v14M{{ $x2 }} 267v14M{{ $x1 - 5 }} 279l10-10M{{ $x2 - 5 }} 279l10-10"/></g>
+    <g class="text-brand" stroke-width="1.5"><path d="M{{ $x1 }} 274H{{ $x2 }}M{{ $x1 }} 267v14M{{ $x2 }} 267v14M{{ $x1 - 5 }} 279l10-10M{{ $x2 - 5 }} 279l10-10"/></g>
 </svg>

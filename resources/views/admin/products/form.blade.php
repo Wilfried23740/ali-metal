@@ -49,7 +49,7 @@
         <x-admin.panel title="Publication">
             <x-ui.checkbox name="is_published" label="Visible sur le site" :checked="$product->is_published"/>
             <x-ui.checkbox name="is_featured" label="Mettre en avant" :checked="$product->is_featured" hint="À l'accueil et sur les pages des prestations liées."/>
-            <x-ui.checkbox name="is_demo" label="Article d'exemple" :checked="$product->is_demo" hint="Affiche « Exemple » sur le site. À décocher quand l'article et son prix sont réels."/>
+            <x-ui.checkbox name="is_demo" label="Article d'exemple" :checked="$product->is_demo" hint="Signalé dans l'administration seulement, et masqué aux moteurs de recherche. À décocher quand l'article et son prix sont réels."/>
             <div class="max-w-40"><x-ui.field name="sort_order" label="Ordre d'affichage" type="number" min="0" max="9999" :value="$product->sort_order"/></div>
         </x-admin.panel>
     </x-admin.form>

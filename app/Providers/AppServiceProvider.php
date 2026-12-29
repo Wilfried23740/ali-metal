@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Limites assez larges : sur mobile, plusieurs visiteurs partagent souvent la même adresse IP.
         RateLimiter::for('quotes', function (Request $request): array {
-            $tooMany = fn () => redirect()->to($request->routeIs('list.send') ? route('list.show').'#envoyer' : route('contact').'#devis')->withInput($request->except('attachment'))
+            $tooMany = fn () => redirect()->to($request->routeIs('list.send') ? route('list.show').'#envoyer' : route('quote').'#devis')->withInput($request->except('attachment'))
                 ->withErrors(['form' => 'Trop de demandes envoyées. Réessayez plus tard ou contactez-nous directement.']);
 
             return [

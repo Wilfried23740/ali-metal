@@ -2,20 +2,20 @@
 @theme {
     --font-sans: 'Manrope', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
 
-    --color-ink: #101113;
-    --color-coal: #17191c;
-    --color-coal-soft: #24272b;
-    --color-steel: #777d84;
-    --color-steel-dark: #545a61;
-    --color-steel-light: #a9aeb4;
-    --color-line: #d8d9d6;
-    --color-paper: #f7f7f5;
-    --color-alu: #e6e9eb;
-    --color-glass: #dce9ef;
-    --color-glass-dark: #2b586b;
-    --color-copper: #d97736;
-    --color-copper-light: #e78c50;
-    --color-copper-dark: #97460f;
+    --color-ink: #1c1411;
+    --color-coal: #211916;
+    --color-coal-soft: #36291f;
+    --color-steel: #7f7771;
+    --color-steel-dark: #5c534d;
+    --color-steel-light: #b5aca5;
+    --color-line: #ddd8d3;
+    --color-paper: #f8f6f3;
+    --color-alu: #ece7e2;
+    --color-sand: #ebdfd5;
+    --color-sand-dark: #5a3d2e;
+    --color-brand: #7e5742;
+    --color-brand-light: #d2b09c;
+    --color-brand-dark: #6e4c3a;
     --color-danger: #a92a22;
     --color-success: #216544;
 
@@ -24,11 +24,11 @@
 
 @layer base {
     :root {
-        --focus: var(--color-copper-dark);
+        --focus: var(--color-brand-dark);
     }
 
     .on-dark {
-        --focus: var(--color-copper-light);
+        --focus: var(--color-brand-light);
     }
 
     :focus-visible {

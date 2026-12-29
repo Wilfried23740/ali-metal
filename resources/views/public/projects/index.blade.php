@@ -17,13 +17,15 @@
         @endif
 
         @if ($projects->isEmpty())
-            <p class="py-16 text-lg">Aucune réalisation publiée ici pour le moment. <a href="{{ route('contact') }}" class="font-bold text-copper-dark underline">Parlez-nous de votre projet</a>.</p>
+            <p class="py-16 text-lg">Aucune réalisation publiée ici pour le moment. <a href="{{ route('quote') }}" class="font-bold text-brand-dark underline">Parlez-nous de votre projet</a>.</p>
         @else
-            <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {{-- La grande photo demande au moins trois réalisations dans son groupe. --}}
+            <ul class="portfolio mt-8">
                 @foreach ($projects as $project)
-                    <x-public.project-card :$project :level="2"/>
+                    @php($large = $loop->index % 6 === 0 && $loop->remaining >= 2)
+                    <x-public.project-tile :$project :level="2" :$large :class="$large ? 'is-large' : ''" :sizes="$large ? '(min-width: 64rem) 52rem, 100vw' : '(min-width: 64rem) 27rem, (min-width: 40rem) 50vw, 100vw'"/>
                 @endforeach
-            </div>
+            </ul>
             {{ $projects->links('public.partials.pagination') }}
         @endif
     </div>

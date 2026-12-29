@@ -11,11 +11,10 @@
 <section class="on-dark bg-coal py-16 text-paper md:py-24">
     <div class="shell">
         <x-public.heading title="Comment se déroule votre projet"/>
-        <ol class="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+        <ol class="steps mt-10" data-steps>
             @foreach ($steps as $title => $text)
-                <li class="border-t-2 border-copper pt-4">
-                    <span class="text-3xl font-extrabold text-copper" aria-hidden="true">{{ $loop->iteration }}</span>
-                    <h3 class="mt-2 text-lg font-extrabold">{{ $title }}</h3>
+                <li class="is-on">
+                    <h3 class="text-lg font-extrabold">{{ $title }}</h3>
                     <p class="mt-2 leading-relaxed text-steel-light">{{ $text }}</p>
                 </li>
             @endforeach

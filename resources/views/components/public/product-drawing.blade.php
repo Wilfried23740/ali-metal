@@ -1,7 +1,7 @@
 {{-- Dessin affiché lorsqu'un article n'a pas de photo. --}}
 @props(['type' => 'profile'])
 
-<svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" {{ $attributes->class('text-steel-dark') }}>
+<svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" {{ $attributes->class('text-brand-dark') }}>
     @switch($type)
         @case('tube')
             <path d="M70 120h150v100H70zM84 134h122v72H84zM70 120l110-60h150L220 120M330 60v100l-110 60" fill="currentColor" fill-opacity=".08"/>
@@ -23,7 +23,7 @@
             @break
         @case('roller')
             <path d="M100 110h200v70H100z" fill="currentColor" fill-opacity=".08"/>
-            <circle cx="150" cy="185" r="36" fill="#e6e9eb"/><circle cx="250" cy="185" r="36" fill="#e6e9eb"/>
+            <circle cx="150" cy="185" r="36" fill="#ece7e2"/><circle cx="250" cy="185" r="36" fill="#ece7e2"/>
             <circle cx="150" cy="185" r="12"/><circle cx="250" cy="185" r="12"/><path d="M120 128h24M256 128h24M70 224h260"/>
             @break
         @case('hinge')
@@ -35,7 +35,7 @@
             <circle cx="200" cy="105" r="18"/><circle cx="200" cy="105" r="5"/><path d="M200 172a16 16 0 0 1 9 29v24h-18v-24a16 16 0 0 1 9-29z"/>
             @break
         @case('handle')
-            <path d="M120 50h50v200h-50z" fill="currentColor" fill-opacity=".08"/><path d="M135 100h145a12 12 0 0 1 0 24H135z" fill="#e6e9eb"/><circle cx="145" cy="185" r="9"/><path d="M145 194v20"/>
+            <path d="M120 50h50v200h-50z" fill="currentColor" fill-opacity=".08"/><path d="M135 100h145a12 12 0 0 1 0 24H135z" fill="#ece7e2"/><circle cx="145" cy="185" r="9"/><path d="M145 194v20"/>
             @break
         @case('seal')
             <path d="M200 60a90 90 0 1 0 90 90M200 85a65 65 0 1 0 65 65M200 110a40 40 0 1 0 40 40M200 60h110v25H200M200 85v25" />

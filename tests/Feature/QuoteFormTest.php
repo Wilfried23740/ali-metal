@@ -37,8 +37,8 @@ class QuoteFormTest extends TestCase
 
     public function test_a_request_is_saved_and_confirmed(): void
     {
-        $this->post('/contact', $this->data(['attachment' => UploadedFile::fake()->image('plan de façade.jpg', 300, 200)]))
-            ->assertRedirect(route('contact').'#devis')->assertSessionHasNoErrors();
+        $this->post('/demander-un-devis', $this->data(['attachment' => UploadedFile::fake()->image('plan de façade.jpg', 300, 200)]))
+            ->assertRedirect(route('quote').'#devis')->assertSessionHasNoErrors();
 
         $quote = QuoteRequest::sole();
         $this->assertSame('new', $quote->status->value);
@@ -49,7 +49,7 @@ class QuoteFormTest extends TestCase
         Storage::disk('local')->assertExists($quote->attachment_path);
         $this->assertSame([], Storage::disk('public')->allFiles());
 
-        $this->get('/contact')->assertSee('Votre demande est envoyée')->assertSee($quote->reference);
+        $this->get('/demander-un-devis')->assertSee('Votre demande est envoyée')->assertSee($quote->reference);
     }
 
     public static function invalidData(): array
@@ -70,9 +70,9 @@ class QuoteFormTest extends TestCase
     #[DataProvider('invalidData')]
     public function test_invalid_data_is_rejected(array $changes, string $field): void
     {
-        $this->post('/contact', $this->data($changes))->assertRedirect(route('contact').'#devis')->assertSessionHasErrors($field);
+        $this->post('/demander-un-devis', $this->data($changes))->assertRedirect(route('quote').'#devis')->assertSessionHasErrors($field);
         $this->assertDatabaseCount('quote_requests', 0);
-        $this->get('/contact')->assertOk();
+        $this->get('/demander-un-devis')->assertOk();
     }
 
     /** Les faux fichiers de Laravel déduisent leur type du nom : celui-ci est analysé comme en conditions réelles. */
@@ -98,7 +98,7 @@ class QuoteFormTest extends TestCase
         ];
 
         foreach ($files as $file) {
-            $this->post('/contact', $this->data(['attachment' => $file]))->assertSessionHasErrors('attachment');
+            $this->post('/demander-un-devis', $this->data(['attachment' => $file]))->assertSessionHasErrors('attachment');
             $this->travel(2)->minutes();
         }
 
@@ -108,17 +108,17 @@ class QuoteFormTest extends TestCase
 
     public function test_a_robot_gets_a_confirmation_but_nothing_is_saved(): void
     {
-        $this->post('/contact', $this->data(['website' => 'https://spam.test']))->assertSessionHas('quote_sent');
+        $this->post('/demander-un-devis', $this->data(['website' => 'https://spam.test']))->assertSessionHas('quote_sent');
         $this->assertDatabaseCount('quote_requests', 0);
     }
 
     public function test_repeated_requests_are_limited_without_losing_the_text(): void
     {
         foreach (range(1, 5) as $i) {
-            $this->post('/contact', $this->data())->assertSessionHas('quote_sent');
+            $this->post('/demander-un-devis', $this->data())->assertSessionHas('quote_sent');
         }
 
-        $this->followingRedirects()->post('/contact', $this->data(['city' => 'Kribi']))
+        $this->followingRedirects()->post('/demander-un-devis', $this->data(['city' => 'Kribi']))
             ->assertOk()->assertSee('Trop de demandes')->assertSee('Kribi');
         $this->assertDatabaseCount('quote_requests', 5);
     }
@@ -127,7 +127,7 @@ class QuoteFormTest extends TestCase
     {
         $service = Service::factory()->create();
 
-        $this->get("/contact?prestation=$service->slug")->assertSee('value="'.$service->id.'" selected', false);
-        $this->get('/contact?prestation[]=x')->assertOk();
+        $this->get("/demander-un-devis?prestation=$service->slug")->assertSee('value="'.$service->id.'" selected', false);
+        $this->get('/demander-un-devis?prestation[]=x')->assertOk();
     }
 }

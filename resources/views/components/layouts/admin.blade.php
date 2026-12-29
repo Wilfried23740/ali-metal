@@ -20,7 +20,7 @@
     <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-4 focus:font-bold">Aller au contenu</a>
     <header x-data="{ open: false }" class="border-b border-line bg-white lg:border-b-0 lg:border-r">
         <div class="flex min-h-16 items-center justify-between px-5">
-            <x-ui.logo class="text-lg"/>
+            <x-ui.logo class="my-2 h-16 lg:h-24"/>
             <button type="button" @click="open = ! open" :aria-expanded="open" aria-expanded="false" aria-controls="menu-admin" class="min-h-11 px-2 font-bold lg:hidden" x-text="open ? 'Fermer' : 'Menu'">Menu</button>
         </div>
         <nav id="menu-admin" aria-label="Administration" class="hidden px-3 pb-5 lg:block" :class="open && '!block'">

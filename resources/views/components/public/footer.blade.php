@@ -4,7 +4,7 @@
 <footer class="on-dark bg-ink text-steel-light">
     <div class="shell grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.3fr_1.3fr]">
         <div>
-            <x-ui.logo :$name :image="$logo" class="text-paper"/>
+            <x-ui.logo :$name :image="$logo" light class="h-28"/>
             @if ($description)
                 <p class="mt-4 max-w-sm leading-relaxed">{{ $description }}</p>
             @endif
@@ -20,7 +20,7 @@
         <nav aria-label="Pied de page">
             <h2 class="font-bold text-paper">Le site</h2>
             <ul class="mt-3">
-                @foreach (array_filter(['prestations' => 'Prestations', 'materiaux' => $shop ? 'Matériaux' : null, 'realisations' => 'Réalisations', 'a-propos' => 'À propos', 'contact' => 'Contact', 'mentions-legales' => 'Mentions légales']) as $path => $label)
+                @foreach (array_filter(['prestations' => 'Prestations', 'materiaux' => $shop ? 'Matériaux' : null, 'realisations' => 'Réalisations', 'a-propos' => 'À propos', 'demander-un-devis' => 'Demander un devis', 'mentions-legales' => 'Mentions légales']) as $path => $label)
                     <li><a href="{{ url($path) }}" class="inline-flex min-h-11 items-center hover:text-paper hover:underline">{{ $label }}</a></li>
                 @endforeach
             </ul>

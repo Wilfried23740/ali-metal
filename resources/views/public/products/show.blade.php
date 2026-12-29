@@ -5,14 +5,13 @@
 
 <x-layouts.public :title="$product->name" :description="$product->summary" :noindex="$product->is_demo" :image="$product->is_demo || $product->image_is_demo ? null : $product->picture()"
     :schema="$product->is_demo ? [] : [\App\Support\Seo::breadcrumbs($trail + [$product->name => route('products.show', $product->slug)]), \App\Support\Seo::product($product)]">
-    <x-public.page-header :title="$product->name" :$trail>{{ $product->summary }}</x-public.page-header>
+    <x-public.page-header :title="$product->name" :$trail motif="aluminium">{{ $product->summary }}</x-public.page-header>
 
     <div class="shell grid gap-10 py-10 md:py-16 lg:grid-cols-2 lg:gap-16">
         <x-public.product-media :$product eager sizes="(min-width: 64rem) 50vw, 100vw" class="aspect-[4/3] self-start"/>
         <div>
             <div class="flex flex-wrap gap-2">
                 <x-ui.badge :tone="$product->availability->tone()">{{ $product->availability->label() }}</x-ui.badge>
-                @if ($product->is_demo)<x-ui.badge tone="demo">Exemple</x-ui.badge>@endif
             </div>
             <x-public.price :$product class="mt-4 text-3xl"/>
             @if ($product->price_updated_on)<p class="mt-2 text-sm text-steel-dark">Prix mis à jour le {{ $product->price_updated_on->translatedFormat('j F Y') }}</p>@endif
@@ -23,7 +22,7 @@
                 <x-ui.button type="submit" class="flex-1 sm:flex-none">Ajouter à ma liste</x-ui.button>
             </form>
             @if ($quantity)<p class="mt-3 font-semibold">Déjà dans votre liste : {{ \App\Support\Money::quantity($quantity) }} {{ $product->unit->label() }}</p>@endif
-            <x-public.price-notice :demo="$product->is_demo" class="mt-6"/>
+            <x-public.price-notice class="mt-6"/>
 
             @if ($product->description)<div class="mt-8 whitespace-pre-line text-lg leading-relaxed">{{ $product->description }}</div>@endif
             @if ($product->reference)<p class="mt-6 text-steel-dark">Référence{{ "\u{00A0}" }}: <strong>{{ $product->reference }}</strong></p>@endif
@@ -34,10 +33,10 @@
                     <p class="mt-2 leading-relaxed text-steel-dark">Nous utilisons ce type d'article dans nos prestations.</p>
                     <ul class="mt-3">
                         @foreach ($product->services as $service)
-                            <li><a href="{{ route('services.show', $service->slug) }}" class="inline-flex min-h-11 items-center font-bold text-copper-dark underline">{{ $service->name }}</a></li>
+                            <li><a href="{{ route('services.show', $service->slug) }}" class="inline-flex min-h-11 items-center font-bold text-brand-dark underline">{{ $service->name }}</a></li>
                         @endforeach
                     </ul>
-                    <x-ui.button :href="route('contact', ['prestation' => $product->services->first()->slug]).'#devis'" variant="outline" class="mt-3">Demander un devis de pose</x-ui.button>
+                    <x-ui.button :href="route('quote', ['prestation' => $product->services->first()->slug]).'#devis'" variant="outline" class="mt-3">Demander un devis de pose</x-ui.button>
                 </div>
             @endif
         </div>
@@ -51,4 +50,5 @@
             </div>
         </section>
     @endif
+    <x-public.call-to-action title="Vous préférez nous confier la fabrication et la pose ?"/>
 </x-layouts.public>
