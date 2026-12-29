@@ -27,6 +27,11 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 
+# Fichiers cachés (.env, .git, .htaccess) : jamais servis.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
 # Images et assets : leur nom change à chaque version, le navigateur peut les garder un an.
 <IfModule mod_headers.c>
     <FilesMatch "\.(webp|woff2?|css|js)$">

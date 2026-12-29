@@ -147,3 +147,14 @@ Le 29 décembre 2026, le responsable du projet a demandé de retirer « Contact 
 ## D-33. Mention « Exemple » retirée du catalogue public
 
 Le 29 décembre 2026, le responsable du projet a demandé un catalogue sans bandeau ni étiquette d'exemple. Remplace D-26 et D-31 sur ce point. Une phrase indique que les prix sont à confirmer en boutique. Les articles restent `is_demo` : signalés dans l'administration, non indexés et retirés par `ali:remove-demo`. Les prix fictifs et les photos provisoires doivent être remplacés avant la mise en ligne.
+
+## D-34. Démonstration en ligne gratuite sur alwaysdata
+
+Le 29 décembre 2026, le responsable du projet a choisi l'offre gratuite d'alwaysdata pour présenter le site au client. L'offre payante et le nom de domaine viendront après son accord. Netlify a été écarté : il n'exécute pas PHP.
+
+- `APP_SEARCH_HIDDEN=true` ajoute `X-Robots-Tag: noindex` à toutes les pages et retire le sitemap. Le paquet ajoute la même règle aux images. `robots.txt` laisse les pages lisibles, sinon un moteur ne verrait pas l'interdiction.
+- `deploy/preparer.sh` fabrique l'archive : sans `.env`, compte, demande de devis ni coordonnées d'essai. `deploy/installer.sh` règle, installe et met à jour sans remplacer le contenu existant.
+- Le schéma vient des migrations et seules les données sont copiées : alwaysdata utilise MariaDB, le poste local MySQL 8.
+- `UseSiteScheme` : le chiffrement s'arrête avant PHP chez l'hébergeur. Si `APP_URL` est en `https`, liens et redirections le restent.
+
+Marche à suivre : `MISE_EN_LIGNE.md`.

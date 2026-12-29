@@ -48,6 +48,10 @@ php artisan test
 
 Les tests vident et recréent la base `ali_metal_test`, jamais `ali_metal`.
 
+## Mise en ligne
+
+Suivre `docs/MISE_EN_LIGNE.md`. Le guide à remettre au client est `docs/guide-administration/Guide-administration-ALI-METALU.pdf`.
+
 ## Documentation
 
 Les règles de développement sont dans `AGENTS.md`, l'architecture et l'avancement dans `docs/`.

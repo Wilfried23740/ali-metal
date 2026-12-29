@@ -5,12 +5,10 @@ namespace Tests\Feature;
 use App\Models\Project;
 use App\Models\ProjectImage;
 use App\Models\Service;
-use App\Providers\AppServiceProvider;
 use App\Services\ImageStorage;
 use App\Services\SettingsRepository;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\Request;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
@@ -169,28 +167,21 @@ class PublicPagesTest extends TestCase
 
     public function test_a_demonstration_site_is_hidden_from_search_engines(): void
     {
-        $this->app['env'] = 'production';
         $this->get('/')->assertOk()->assertHeaderMissing('X-Robots-Tag');
 
         config(['app.search_hidden' => true]);
         $this->get('/')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->app['env'] = 'production';
         $this->get('/robots.txt')->assertSee('Disallow: /admin')->assertDontSee('Sitemap')->assertDontSee("Disallow: /\n", false);
     }
 
     public function test_links_stay_secure_when_encryption_ends_before_php(): void
     {
-        config(['app.url' => 'https://exemple-site.test']);
-        $this->app['env'] = 'production';
-        (new AppServiceProvider($this->app))->boot();
+        config(['app.url' => 'https://localhost']);
 
-        try {
-            $response = $this->get('http://exemple-site.test/');
-        } finally {
-            // Réglage global de Symfony : il gênerait les tests suivants.
-            Request::setTrustedHosts([]);
-        }
-
-        $response->assertOk()->assertHeader('Strict-Transport-Security')->assertSee('href="https://exemple-site.test', false)->assertDontSee('"http://exemple-site.test', false);
+        $this->get('http://localhost/')->assertOk()->assertSee('href="https://localhost', false)->assertDontSee('"http://localhost', false);
+        $this->get('http://localhost/admin')->assertRedirect('https://localhost/admin/connexion');
+        $this->assertSame('https://localhost/admin', session('url.intended'));
     }
 
     public function test_security_headers_are_sent(): void

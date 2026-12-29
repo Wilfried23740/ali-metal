@@ -62,3 +62,15 @@ Sur une copie en mode production, avec la base de test.
 - Corrigé : un texte mal encodé provoquait une erreur 500 (recherche, formulaire). Il reçoit une erreur 400.
 - Ajouté : HTTPS imposé par le navigateur pendant 180 jours après une visite en HTTPS (`Strict-Transport-Security`, production seulement).
 - Affichage principal entre 0,5 et 2,1 secondes, aucun décalage visible, de 192 à 614 Ko par page.
+
+## Paquet de mise en ligne (29 décembre 2026)
+
+Installé sur ce poste avec Apache, PHP 8.5 limité à 256 Mo et une base MariaDB 10.10 séparée, en simulant un chiffrement arrêté avant PHP.
+
+- Installation, relance sans perte et mauvais mot de passe de base : conformes.
+- 101 adresses parcourues, photos comprises : aucune erreur. Pages et images portent `noindex`.
+- `.env`, `composer.json`, journaux et fichiers PHP dans `storage` : jamais servis.
+- Devis avec pièce jointe, connexion et remplacement d'une photo de 4000 × 3000 pixels (2,9 s) : conformes.
+- Corrigé : après connexion, le site renvoyait vers `http`. Corrigé aussi : la fiche d'un devis avec pièce jointe exigeait l'extension PHP `intl`.
+- En ligne sur `https://alimetalu.alwaysdata.net` : 101 adresses sans erreur, HTTPS imposé, certificat valide, `noindex` présent, `.env` interdit. Installation et création de l'administrateur réussies.
+- Non vérifié en ligne : ajout de photos, envoi d'un devis, et adresse IP des visiteurs vue par le site, dont dépendent les limites d'envoi.

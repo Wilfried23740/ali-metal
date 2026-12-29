@@ -42,7 +42,7 @@ Haut de gamme, sobre, mobile d'abord. Palette tirée du logo : noir brun `#1C141
 
 ## État actuel
 
-Étapes B à H terminées : socle, design, base de données, site public, catalogue de matériaux avec « Ma liste », administration. Reste I (documentation et déploiement). Contrôles détaillés dans `docs/QUALITY_REPORT.md`.
+Étapes B à H terminées : socle, design, base de données, site public, catalogue de matériaux avec « Ma liste », administration. Démonstration en ligne sur alwaysdata (`docs/MISE_EN_LIGNE.md`), guide du client dans `docs/guide-administration/`. Reste l'ouverture au public, après l'accord du client. Régénérer le PDF du guide si un écran de l'administration change. Contrôles détaillés dans `docs/QUALITY_REPORT.md`.
 
 Les articles et les prix du catalogue sont des exemples (`is_demo`), voir `database/demo/CREDITS.md`. Aucun paiement ni commande en ligne.
 
@@ -60,6 +60,7 @@ php artisan ali:create-admin   # administrateur, mot de passe en saisie masquée
 php artisan ali:remove-demo
 php artisan test         # utilise la base ali_metal_test
 vendor/bin/pint          # mise en forme du code
+bash deploy/preparer.sh  # archive de mise en ligne, dans Git Bash après npm run build
 ```
 
 Ne jamais lancer `migrate:fresh` ou `db:wipe` sur une base contenant des données réelles. Le serveur MySQL local héberge d'autres projets : ne toucher qu'à `ali_metal` et `ali_metal_test`.

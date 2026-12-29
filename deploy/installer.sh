@@ -48,7 +48,7 @@ fi
 
 rm -f bootstrap/cache/*.php
 echo "3/5 Base de données"
-if ! php artisan migrate --force; then
+if ! php artisan migrate --force --quiet; then
     # Une erreur de saisie ne doit pas rester enregistrée.
     [ "$nouveau" = 1 ] && rm -f .env
     erreur "la base de données ne répond pas. Vérifiez son nom, l'utilisateur et le mot de passe, puis relancez : bash installer.sh"
@@ -56,8 +56,8 @@ fi
 php importer.php
 
 echo "4/5 Photos et accélération"
-[ -e public/storage ] || php artisan storage:link
-php artisan optimize
+[ -e public/storage ] || php artisan storage:link --quiet
+php artisan optimize --quiet
 
 echo "5/5 Compte administrateur"
 if php -r 'require "vendor/autoload.php"; (require "bootstrap/app.php")->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); exit(App\Models\User::where("is_admin", true)->exists() ? 0 : 1);'; then

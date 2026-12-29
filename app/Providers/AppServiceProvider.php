@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -23,9 +22,6 @@ class AppServiceProvider extends ServiceProvider
     {
         // Signale en développement les relations non préchargées et les attributs ignorés.
         Model::shouldBeStrict(! $this->app->isProduction());
-
-        // Chez un hébergeur, le chiffrement s'arrête souvent avant PHP : l'adresse du site fait foi pour les liens.
-        URL::forceHttps(str_starts_with((string) config('app.url'), 'https://'));
 
         View::composer('components.layouts.public', PublicLayoutComposer::class);
         View::composer('components.layouts.admin', AdminLayoutComposer::class);
