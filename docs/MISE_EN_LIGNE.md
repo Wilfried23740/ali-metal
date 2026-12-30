@@ -90,6 +90,7 @@ tar -xzf ali-metalu.tar.gz && bash ali-metalu/installer.sh
 Connectez-vous sur `https://COMPTE.alwaysdata.net/admin/connexion`, puis :
 
 - [ ] dans les paramètres, saisissez le téléphone, l'email et l'adresse. Ils sont vides exprès ;
+- [ ] dans les paramètres, partie **Alertes**, saisissez l'email qui doit recevoir les demandes, enregistrez, puis touchez **Envoyer un email d'essai** en bas de la page. Regardez aussi dans les courriers indésirables ;
 - [ ] ouvrez l'accueil, une prestation, les matériaux et les réalisations, sur ordinateur et téléphone ;
 - [ ] envoyez une demande de devis avec une photo et retrouvez-la dans l'administration ;
 - [ ] ajoutez une photo de téléphone à un article, puis vérifiez qu'elle s'affiche ;
@@ -100,7 +101,7 @@ Le lien peut ensuite être envoyé au client.
 
 ## Mettre à jour le site
 
-1. Sur l'ordinateur, dans Git Bash, à la racine du projet : `npm run build && bash deploy/preparer.sh`.
+1. Sur l'ordinateur, dans Git Bash, à la racine du projet : `npm run build && bash deploy/preparer.sh`. Environ une minute, ou une dizaine si les bibliothèques PHP ont changé.
 2. Refaites les étapes 5 et 6. Les réglages, le contenu saisi en ligne, les comptes et les demandes sont gardés.
 
 ## Avant l'ouverture au public
@@ -109,4 +110,4 @@ Le lien peut ensuite être envoyé au client.
 - Remplacer les prix fictifs, les 23 photos provisoires et les réalisations d'exemple. `php artisan ali:remove-demo` retire les exemples.
 - Dans `.env` : `APP_SEARCH_HIDDEN=false` et `APP_URL=https://le-vrai-domaine` sans `www`, puis `php artisan optimize`.
 - Retirer les lignes « Démonstration » à la fin de `public/.htaccess`.
-- Configurer l'envoi des emails, qui sont seulement écrits dans un journal pendant la démonstration.
+- Emails : créer une adresse au nom du domaine, puis la mettre dans `MAIL_FROM_ADDRESS`. L'installateur règle seulement l'envoi depuis `COMPTE@alwaysdata.net`.

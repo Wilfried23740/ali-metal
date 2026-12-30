@@ -74,3 +74,9 @@ Installé sur ce poste avec Apache, PHP 8.5 limité à 256 Mo et une base MariaD
 - Corrigé : après connexion, le site renvoyait vers `http`. Corrigé aussi : la fiche d'un devis avec pièce jointe exigeait l'extension PHP `intl`.
 - En ligne sur `https://alimetalu.alwaysdata.net` : 101 adresses sans erreur, HTTPS imposé, certificat valide, `noindex` présent, `.env` interdit. Installation et création de l'administrateur réussies.
 - Non vérifié en ligne : ajout de photos, envoi d'un devis, et adresse IP des visiteurs vue par le site, dont dépendent les limites d'envoi.
+
+## Alertes par email (29 décembre 2026)
+
+- Essai depuis les paramètres, devis et « Ma liste » : trois emails reçus par une messagerie factice, avec le bon destinataire et la bonne adresse de réponse.
+- Testé automatiquement : adresse absente, robot, messagerie en panne, accès réservé à l'administration.
+- Non vérifié : l'envoi réel depuis alwaysdata et le classement en courrier indésirable.

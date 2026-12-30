@@ -17,6 +17,9 @@
                 <x-ui.field name="area" label="Zone d'intervention" :value="$company['area']" optional maxlength="200"/>
             </div>
         </x-admin.panel>
+        <x-admin.panel title="Alertes" hint="Un email à chaque demande de devis et à chaque « Ma liste ».">
+            <x-ui.field name="alert_email" label="Email d'alerte" type="email" :value="$company['alert_email']" optional maxlength="190" hint="Jamais affiché sur le site. Vide, l'email ci-dessus est utilisé."/>
+        </x-admin.panel>
         <x-admin.panel title="Réseaux sociaux" hint="Adresse complète de la page, avec https://">
             <div class="grid gap-5 sm:grid-cols-2">
                 @foreach (\App\Http\Requests\Admin\SettingsRequest::SOCIALS as $key => $label)<x-ui.field :name="$key" :$label type="url" :value="$company[$key]" optional maxlength="255"/>@endforeach
@@ -34,6 +37,19 @@
             <x-ui.field name="legal_notice" label="Mentions légales" type="textarea" rows="7" :value="$company['legal_notice']" optional maxlength="10000" hint="Forme juridique, siège, immatriculation, responsable du site, hébergeur."/>
         </x-admin.panel>
     </x-admin.form>
+    <x-admin.panel id="alertes" title="Essayer les alertes" class="mt-10 max-w-4xl scroll-mt-6">
+        @if (! $mailReady)
+            <p>L'envoi d'emails n'est pas encore activé sur ce serveur. Les demandes restent visibles dans « Demandes ».</p>
+        @elseif (! $alertRecipient)
+            <p>Enregistrez d'abord un email d'alerte ci-dessus : sans adresse, aucune alerte n'est envoyée.</p>
+        @else
+            <form method="post" action="{{ route('admin.settings.test-alert') }}" class="space-y-4">
+                @csrf
+                <p>Les alertes sont envoyées à <strong class="break-all">{{ $alertRecipient }}</strong>.</p>
+                <x-ui.button type="submit" size="sm" variant="outline">Envoyer un email d'essai</x-ui.button>
+            </form>
+        @endif
+    </x-admin.panel>
     @if ($hasDemo)
         <x-admin.panel id="exemples" title="Contenus d'exemple" hint="Retire les réalisations, articles et images marqués comme exemples. Vos contenus réels sont conservés. L'animation « Du plan à l'ouvrage » de l'accueil garde son image d'illustration." class="mt-10 max-w-4xl scroll-mt-6">
             <x-admin.delete :action="route('admin.settings.remove-demo')" title="Supprimer tous les exemples ?" label="Supprimer les exemples">Les articles et réalisations encore marqués « Exemple » disparaîtront, même si vous les avez modifiés.</x-admin.delete>

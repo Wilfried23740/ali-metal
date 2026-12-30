@@ -46,6 +46,14 @@ else
     nouveau=0
 fi
 
+# Alertes par email : les serveurs d'alwaysdata envoient sans mot de passe, depuis l'adresse du compte.
+envoi=$(command -v sendmail || { [ -x /usr/sbin/sendmail ] && echo /usr/sbin/sendmail; } || true)
+if grep -Eq '^APP_URL=.*\.alwaysdata\.net"?$' .env && grep -Eq '^MAIL_MAILER="?log"?$' .env && [ -n "$envoi" ]; then
+    sed -i -E '/^MAIL_(MAILER|SENDMAIL_PATH|FROM_ADDRESS|FROM_NAME)=/d' .env
+    printf 'MAIL_MAILER="sendmail"\nMAIL_SENDMAIL_PATH="%s -t -i"\nMAIL_FROM_ADDRESS="%s@alwaysdata.net"\nMAIL_FROM_NAME="ALI METALU"\n' "$envoi" "$(whoami)" >> .env
+    echo "  Envoi des emails activé."
+fi
+
 rm -f bootstrap/cache/*.php
 echo "3/5 Base de données"
 if ! php artisan migrate --force --quiet; then

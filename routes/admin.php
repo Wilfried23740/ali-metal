@@ -45,6 +45,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
     Route::get('parametres', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::put('parametres', [SettingsController::class, 'update'])->name('settings.update');
+    Route::post('parametres/essai-alerte', [SettingsController::class, 'testAlert'])->middleware('throttle:5,1')->name('settings.test-alert');
     Route::delete('parametres/exemples', [SettingsController::class, 'removeDemo'])->name('settings.remove-demo');
 
     Route::get('compte', [AccountController::class, 'edit'])->name('account.edit');

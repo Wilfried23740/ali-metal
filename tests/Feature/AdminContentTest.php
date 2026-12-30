@@ -209,6 +209,25 @@ class AdminContentTest extends TestCase
         $this->get('/')->assertDontSee('wa.me')->assertDontSee('tel:');
     }
 
+    public function test_the_illustration_notice_disappears_with_the_last_example(): void
+    {
+        $notice = 'Certaines images du site sont des illustrations';
+        $product = Product::factory()->create(['is_demo' => false, 'image_is_demo' => true]);
+        $project = Project::factory()->create(['is_demo' => true]);
+        $this->get('/mentions-legales')->assertOk()->assertSee($notice);
+
+        // Tant que l'image de « Du plan à l'ouvrage » est une illustration, la phrase reste.
+        config(['app.plan_is_illustration' => false]);
+        $this->get('/mentions-legales')->assertSee($notice);
+        $project->delete();
+        $this->get('/mentions-legales')->assertSee($notice);
+        $product->update(['image_is_demo' => false]);
+        $this->get('/mentions-legales')->assertOk()->assertDontSee($notice)->assertDontSee('<h2>Images</h2>', false)->assertSee('Cookies');
+
+        config(['app.plan_is_illustration' => true]);
+        $this->get('/mentions-legales')->assertSee($notice);
+    }
+
     public function test_demo_content_is_removed_from_the_settings_page(): void
     {
         Product::factory()->create(['is_demo' => true]);

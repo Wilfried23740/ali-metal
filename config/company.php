@@ -15,6 +15,8 @@ return [
     'phone' => null,
     'whatsapp' => null,
     'email' => null,
+    // Jamais affichée sur le site : reçoit les nouvelles demandes.
+    'alert_email' => null,
     'address' => null,
     'city' => 'Yaoundé',
     'area' => 'Yaoundé et toutes les villes du Cameroun',

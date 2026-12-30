@@ -9,9 +9,11 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Throwable;
 
-/** Enregistre une demande de devis et sa pièce jointe, stockée sur le disque privé. */
+/** Enregistre une demande de devis et sa pièce jointe, stockée sur le disque privé, puis prévient l'entreprise. */
 class QuoteSubmission
 {
+    public function __construct(private readonly QuoteAlert $alert) {}
+
     /**
      * @param  array<string, mixed>  $data  Données validées.
      * @param  list<array<string, mixed>>|null  $items  Articles de « Ma liste ».
@@ -39,6 +41,8 @@ class QuoteSubmission
 
             throw $e;
         }
+
+        $this->alert->newQuote($quote);
 
         return $quote;
     }

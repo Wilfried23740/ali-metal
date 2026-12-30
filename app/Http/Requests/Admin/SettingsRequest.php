@@ -23,6 +23,7 @@ class SettingsRequest extends AdminRequest
                 }
             }],
             'email' => ['nullable', 'string', 'email', 'max:190'],
+            'alert_email' => ['nullable', 'string', 'email', 'max:190'],
             'address' => ['nullable', 'string', 'max:200'],
             'city' => ['nullable', 'string', 'max:120'],
             'area' => ['nullable', 'string', 'max:200'],
@@ -39,7 +40,7 @@ class SettingsRequest extends AdminRequest
 
     public function attributes(): array
     {
-        return ['name' => 'nom de l\'entreprise', 'phone' => 'téléphone', 'logo_file' => 'logo', 'hero_file' => 'photo d\'accueil', 'about' => 'présentation'] + self::SOCIALS + parent::attributes();
+        return ['name' => 'nom de l\'entreprise', 'phone' => 'téléphone', 'alert_email' => 'email d\'alerte', 'logo_file' => 'logo', 'hero_file' => 'photo d\'accueil', 'about' => 'présentation'] + self::SOCIALS + parent::attributes();
     }
 
     public function messages(): array

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Service;
+use App\Services\DemoContent;
 use App\Services\SettingsRepository;
 use Illuminate\View\View;
 
@@ -19,8 +20,8 @@ class PageController extends Controller
         ]);
     }
 
-    public function legal(): View
+    public function legal(DemoContent $demo): View
     {
-        return view('public.legal', ['company' => $this->settings->all()]);
+        return view('public.legal', ['company' => $this->settings->all(), 'hasIllustrations' => $demo->hasIllustrations()]);
     }
 }

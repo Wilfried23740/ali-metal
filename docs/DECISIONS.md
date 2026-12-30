@@ -138,7 +138,7 @@ Le 29 décembre 2026, le responsable du projet a demandé d'aligner les autres p
 
 ## D-31. Mention « Illustration » retirée du site public
 
-Le 29 décembre 2026, le responsable du projet a demandé de retirer cette mention des images générées par IA, qui seront remplacées par de vraies photos. `is_demo` reste en base : l'administration signale toujours ces images, les réalisations d'exemple ne sont pas indexées et `ali:remove-demo` les retire. Les mentions légales indiquent que certaines images sont des illustrations. La mention « Exemple » du catalogue reste, car les prix sont fictifs.
+Le 29 décembre 2026, le responsable du projet a demandé de retirer cette mention des images générées par IA, qui seront remplacées par de vraies photos. `is_demo` reste en base : l'administration signale toujours ces images, les réalisations d'exemple ne sont pas indexées et `ali:remove-demo` les retire. Les mentions légales indiquent que certaines images sont des illustrations : la phrase disparaît seule quand il ne reste aucun exemple et que `plan_is_illustration` (`config/app.php`) vaut `false`, à changer en remplaçant l'image de « Du plan à l'ouvrage ». La mention « Exemple » du catalogue reste, car les prix sont fictifs.
 
 ## D-32. Une seule page pour le devis et les coordonnées
 
@@ -158,3 +158,13 @@ Le 29 décembre 2026, le responsable du projet a choisi l'offre gratuite d'alway
 - `UseSiteScheme` : le chiffrement s'arrête avant PHP chez l'hébergeur. Si `APP_URL` est en `https`, liens et redirections le restent.
 
 Marche à suivre : `MISE_EN_LIGNE.md`.
+
+## D-35. Alertes par email
+
+Le 29 décembre 2026, le responsable du projet a demandé une alerte à chaque demande de devis et à chaque « Ma liste ».
+
+- Destinataire : `alert_email`, jamais public, sinon l'email de l'entreprise. Sans adresse, rien n'est envoyé.
+- La demande est enregistrée avant l'envoi. Un échec est écrit dans le journal et le visiteur ne voit aucune erreur.
+- La pièce jointe reste dans l'administration : l'email signale seulement sa présence.
+- « Répondre » écrit au client s'il a laissé un email. Son texte est toujours échappé.
+- alwaysdata : `sendmail` sans mot de passe, depuis `COMPTE@alwaysdata.net`, réglé par `deploy/installer.sh`. « Mot de passe oublié » devient alors disponible.

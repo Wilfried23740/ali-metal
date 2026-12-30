@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // « Du plan à l'ouvrage » montre une illustration. Passer à false quand la photo d'un vrai portail la remplace.
+    'plan_is_illustration' => true,
+
     // Site de démonstration : ouvert à ceux qui ont le lien, ignoré par les moteurs de recherche.
     'search_hidden' => (bool) env('APP_SEARCH_HIDDEN', false),
 

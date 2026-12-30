@@ -22,6 +22,12 @@ class DemoContent
             || Service::query()->where('image_is_demo', true)->exists();
     }
 
+    /** Le site public montre-t-il encore des images qui ne sont pas celles de l'entreprise ? */
+    public function hasIllustrations(): bool
+    {
+        return config('app.plan_is_illustration') || $this->exists();
+    }
+
     /** @return array{projects: int, products: int, images: int} Nombre d'éléments retirés. */
     public function remove(): array
     {

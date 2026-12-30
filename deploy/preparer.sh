@@ -24,8 +24,16 @@ sed -i 's/\r$//' "$copie/installer.sh"
 # Pendant la démonstration, les images non plus ne doivent pas apparaître sur Google.
 printf '\n# Démonstration : à retirer à l'"'"'ouverture au public.\n<IfModule mod_headers.c>\n    Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> "$copie/public/.htaccess"
 
-(cd "$copie" && composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader --quiet)
-rm -f "$copie"/bootstrap/cache/*.php
+# Les bibliothèques ne changent qu'avec Composer : préparées une fois, elles sont gardées pour les paquets suivants.
+vendor="$sortie/vendor-$(cat composer.json composer.lock | sha1sum | cut -c1-12).tar"
+if [ ! -f "$vendor" ]; then
+    echo "Préparation des bibliothèques : plusieurs minutes, une seule fois."
+    (cd "$copie" && composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader --quiet)
+    rm -f "$sortie"/vendor-*.tar "$copie"/bootstrap/cache/*.php
+    tar -cf "$vendor.tmp" -C "$sortie" ali-metalu/vendor
+    mv "$vendor.tmp" "$vendor"
+    rm -rf "$copie/vendor"
+fi
 
 # Contenu du site seulement : aucun compte, aucune demande de devis, aucune session.
 lire() { sed -n "s/^$1=//p" .env | tr -d '\r"' | head -1; }
@@ -38,9 +46,11 @@ exporter() {
 {
     exporter services product_categories products product_service projects project_images
     # Les coordonnées saisies pendant les essais ne partent pas : elles se remplissent dans l'administration en ligne.
-    exporter settings --where="\`key\` NOT IN ('phone', 'email', 'address')"
+    exporter settings --where="\`key\` NOT IN ('phone', 'email', 'alert_email', 'address')"
 } | grep '^INSERT INTO' > "$copie/contenu.sql"
 
-tar -czf "$sortie/ali-metalu.tar.gz" -C "$sortie" ali-metalu
+tar -cf "$sortie/ali-metalu.tar" -C "$sortie" ali-metalu
+tar -Af "$sortie/ali-metalu.tar" "$vendor"
+gzip -f "$sortie/ali-metalu.tar"
 rm -rf "$copie"
 ls -lh "$sortie/ali-metalu.tar.gz"

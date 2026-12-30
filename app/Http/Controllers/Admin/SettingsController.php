@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SettingsRequest;
 use App\Services\DemoContent;
 use App\Services\ImageStorage;
+use App\Services\QuoteAlert;
 use App\Services\SettingsRepository;
+use App\Support\Mailer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use Throwable;
@@ -15,9 +17,9 @@ class SettingsController extends Controller
 {
     public function __construct(private readonly SettingsRepository $settings) {}
 
-    public function edit(DemoContent $demo): View
+    public function edit(DemoContent $demo, QuoteAlert $alert): View
     {
-        return view('admin.settings', ['company' => $this->settings->all(), 'hasDemo' => $demo->exists()]);
+        return view('admin.settings', ['company' => $this->settings->all(), 'hasDemo' => $demo->exists(), 'alertRecipient' => $alert->recipient(), 'mailReady' => Mailer::isConfigured()]);
     }
 
     public function update(SettingsRequest $request, ImageStorage $images): RedirectResponse
@@ -52,6 +54,15 @@ class SettingsController extends Controller
         array_map($images->delete(...), $replaced);
 
         return redirect()->route('admin.settings.edit')->with('status', 'Les paramètres sont enregistrés. Le site est à jour.');
+    }
+
+    public function testAlert(QuoteAlert $alert): RedirectResponse
+    {
+        $back = redirect()->to(route('admin.settings.edit'));
+
+        return Mailer::isConfigured() && $alert->test()
+            ? $back->with('status', "Email d'essai envoyé à {$alert->recipient()}. Regardez aussi dans les courriers indésirables.")
+            : $back->with('error', "L'email d'essai n'a pas pu être envoyé. Vérifiez l'adresse, puis contactez la personne qui gère votre site.");
     }
 
     public function removeDemo(DemoContent $demo): RedirectResponse

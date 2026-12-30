@@ -51,6 +51,7 @@ Une case est cochée seulement lorsque la fonctionnalité est développée **et*
 - [x] Titres et descriptions modifiables dans l'administration
 - [x] URL propres et canoniques, Open Graph
 - [x] Sitemap XML et robots.txt
+- [x] Alerte par email à chaque demande de devis et « Ma liste », avec essai depuis les paramètres
 - [x] Mode démonstration caché des moteurs de recherche (`APP_SEARCH_HIDDEN`)
 - [x] Données structurées
 - [x] Textes alternatifs

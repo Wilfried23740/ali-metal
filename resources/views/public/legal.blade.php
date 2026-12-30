@@ -17,9 +17,11 @@
             <h2>Cookies</h2>
             <p>Le site utilise seulement les cookies nécessaires à son fonctionnement et à la sécurité des formulaires. « Ma liste » est conservée 30 jours dans votre navigateur.</p>
         </section>
+        @if ($hasIllustrations)
         <section>
             <h2>Images</h2>
             <p>Certaines images du site sont des illustrations, en attendant les photos des ouvrages réalisés par {{ $company['name'] }}.</p>
         </section>
+        @endif
     </div>
 </x-layouts.public>
